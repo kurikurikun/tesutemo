@@ -7,7 +7,7 @@ import ContactForm from '@/components/ContactForm';
 import RssFeed from '@/components/RssFeed';
 import FadeIn from '@/components/FadeIn';
 import Link from 'next/link';
-import { Video, Users, Shield, Sparkles, Clock } from 'lucide-react';
+import { Video, Users, Shield, Sparkles, Clock, GraduationCap, MapPin, ArrowRight } from 'lucide-react';
 import { portalVideo, pickVideos } from '@/lib/portal-video';
 import { GAOGAO_VERTICAL } from '@/lib/gaogao-videos';
 
@@ -441,14 +441,20 @@ function CustomersSection() {
               ))}
             </div>
             <FadeIn>
-              {/* Quiet route out to the non-corporate work — kept low on a company-facing
-                  top page, but university/municipality keep their inbound links. */}
-              <p className="mt-5 text-sm text-gray-500">
-                大学・自治体向けの実績もあります —{' '}
-                <Link href="/university" className="text-accent underline underline-offset-2 hover:opacity-70 transition-opacity">大学の広報に</Link>
-                <span className="text-gray-300 mx-2">/</span>
-                <Link href="/municipality" className="text-accent underline underline-offset-2 hover:opacity-70 transition-opacity">自治体の移住促進に</Link>
-              </p>
+              {/* Route out to the university/municipality work. */}
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <span className="text-sm font-bold text-gray-700 mr-1">大学・自治体向けの実績もあります</span>
+                <Link href="/university" className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-white px-4 py-2 text-sm font-bold text-gray-800 shadow-sm hover:border-accent hover:bg-accent/5 transition-colors">
+                  <GraduationCap className="w-4 h-4 text-accent" />
+                  大学の広報に
+                  <ArrowRight className="w-4 h-4 text-gray-400" />
+                </Link>
+                <Link href="/municipality" className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-white px-4 py-2 text-sm font-bold text-gray-800 shadow-sm hover:border-accent hover:bg-accent/5 transition-colors">
+                  <MapPin className="w-4 h-4 text-accent" />
+                  自治体の移住促進に
+                  <ArrowRight className="w-4 h-4 text-gray-400" />
+                </Link>
+              </div>
             </FadeIn>
           </div>
 
