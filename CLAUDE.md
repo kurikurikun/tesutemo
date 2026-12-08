@@ -67,8 +67,8 @@ homepage marquee control the player via `src/lib/bunny-player.ts` (player.js). D
 `src/lib/portal-video.ts`. Find a slug in the portal URL or Supabase `vid_projects`
 (`vimeo_id` maps old Vimeo IDs). Exception: `/ask/techcrew` (AskDemo) still plays Vimeo.
 
-Per-client lists: `src/lib/techcrew-videos.ts`, `src/lib/gaogao-videos.ts` (both on
-/recruitment JA + EN). A slot without a slug renders nothing, so partial delivery is safe.
+Per-client lists: `src/lib/techcrew-videos.ts` (on /recruitment JA + EN) and
+`src/lib/gaogao-videos.ts` (ready, not placed on any page yet). A slot without a slug renders nothing, so partial delivery is safe.
 
 ## Deployment
 

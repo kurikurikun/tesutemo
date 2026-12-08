@@ -2,7 +2,8 @@
  * GAOGAO株式会社 — 採用インタビュー動画（2026-12 撮影・納品）。
  *
  * 横型2本 / 縦型4本。動画ポータル（video.move-ment.co）の「Tesutemo / GaoGao」フォルダ。
- * `slug` はポータルの slug。/recruitment（JA・EN）が pickVideos() で key を並べて使う。
+ * `slug` はポータルの slug。**まだどのページにも載せていない**（2026-12-08 時点）。
+ * 載せるときは /recruitment（JA・EN）で pickVideos() に key を並べる。
  * 仕組みは techcrew-videos.ts と同じ（slug を空にしたスロットは出ない）。
  *
  * 別件の注意: GAOGAO の手島さん（共同創業者兼グループCEO）は Comas の導入事例
