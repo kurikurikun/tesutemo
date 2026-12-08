@@ -437,24 +437,68 @@ function CustomersSection() {
                 </FadeIn>
               ))}
             </div>
-            <FadeIn>
-              {/* Route out to the university/municipality work. */}
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <span className="text-sm font-bold text-gray-700 mr-1">We work with universities and municipalities too</span>
-                <Link href="/en/university" className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-white px-4 py-2 text-sm font-bold text-gray-800 shadow-sm hover:border-accent hover:bg-accent/5 transition-colors">
-                  <GraduationCap className="w-4 h-4 text-accent" />
-                  For universities
-                  <ArrowRight className="w-4 h-4 text-gray-400" />
-                </Link>
-                <Link href="/en/municipality" className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-white px-4 py-2 text-sm font-bold text-gray-800 shadow-sm hover:border-accent hover:bg-accent/5 transition-colors">
-                  <MapPin className="w-4 h-4 text-accent" />
-                  For municipalities
-                  <ArrowRight className="w-4 h-4 text-gray-400" />
-                </Link>
-              </div>
-            </FadeIn>
           </div>
 
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/*
+ * Universities and municipalities get their own band under 導入実績 (2026-12, Chris):
+ * the top page speaks to companies, but these two pages need a visible way in.
+ */
+function OtherSectorsSection() {
+  return (
+    <section className="py-20 lg:py-24 bg-[#eef1fa]">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <FadeIn>
+          <div className="text-center mb-10">
+            <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-accent mb-3">Beyond Business</p>
+            <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-3">Not just for companies</h2>
+            <p className="text-sm lg:text-base text-gray-600 [text-wrap:balance]">Universities and municipalities use real TesuTemo voices too</p>
+          </div>
+        </FadeIn>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <FadeIn key="/en/university" delay={0.0}>
+              <Link
+                href="/en/university"
+                className="group h-full bg-white rounded-2xl p-7 lg:p-8 flex flex-col gap-4 shadow-sm border border-accent/20 hover:border-accent hover:shadow-md transition-all"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="w-11 h-11 rounded-full bg-accent/10 flex items-center justify-center">
+                    <GraduationCap className="w-5 h-5 text-accent" />
+                  </span>
+                  <span className="text-sm font-bold text-accent">For universities</span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 leading-snug [text-wrap:balance]">Reach future students through real student voices</h3>
+                <p className="text-sm text-gray-600 leading-relaxed">Student interview videos for open campus days, info sessions and social media</p>
+                <span className="mt-auto pt-2 inline-flex items-center gap-1.5 text-sm font-bold text-primary">
+                  Learn more
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
+            </FadeIn>
+            <FadeIn key="/en/municipality" delay={0.08}>
+              <Link
+                href="/en/municipality"
+                className="group h-full bg-white rounded-2xl p-7 lg:p-8 flex flex-col gap-4 shadow-sm border border-accent/20 hover:border-accent hover:shadow-md transition-all"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="w-11 h-11 rounded-full bg-accent/10 flex items-center justify-center">
+                    <MapPin className="w-5 h-5 text-accent" />
+                  </span>
+                  <span className="text-sm font-bold text-accent">For municipalities</span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 leading-snug [text-wrap:balance]">Let real residents bring in the next ones</h3>
+                <p className="text-sm text-gray-600 leading-relaxed">Resident interview videos for relocation fairs, social media and your website</p>
+                <span className="mt-auto pt-2 inline-flex items-center gap-1.5 text-sm font-bold text-primary">
+                  Learn more
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
+            </FadeIn>
         </div>
       </div>
     </section>
@@ -475,6 +519,7 @@ export default function Home() {
         <ProcessSection />
         <FeaturesSection />
         <CustomersSection />
+        <OtherSectorsSection />
         <RssFeed />
         <ContactForm locale="en" />
       </main>

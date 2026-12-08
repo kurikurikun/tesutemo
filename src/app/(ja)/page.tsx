@@ -440,24 +440,68 @@ function CustomersSection() {
                 </FadeIn>
               ))}
             </div>
-            <FadeIn>
-              {/* Route out to the university/municipality work. */}
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <span className="text-sm font-bold text-gray-700 mr-1">大学・自治体向けの実績もあります</span>
-                <Link href="/university" className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-white px-4 py-2 text-sm font-bold text-gray-800 shadow-sm hover:border-accent hover:bg-accent/5 transition-colors">
-                  <GraduationCap className="w-4 h-4 text-accent" />
-                  大学の広報に
-                  <ArrowRight className="w-4 h-4 text-gray-400" />
-                </Link>
-                <Link href="/municipality" className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-white px-4 py-2 text-sm font-bold text-gray-800 shadow-sm hover:border-accent hover:bg-accent/5 transition-colors">
-                  <MapPin className="w-4 h-4 text-accent" />
-                  自治体の移住促進に
-                  <ArrowRight className="w-4 h-4 text-gray-400" />
-                </Link>
-              </div>
-            </FadeIn>
           </div>
 
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/*
+ * Universities and municipalities get their own band under 導入実績 (2026-12, Chris):
+ * the top page speaks to companies, but these two pages need a visible way in.
+ */
+function OtherSectorsSection() {
+  return (
+    <section className="py-20 lg:py-24 bg-[#eef1fa]">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <FadeIn>
+          <div className="text-center mb-10">
+            <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-accent mb-3">Beyond Business</p>
+            <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-3">企業だけではありません</h2>
+            <p className="text-sm lg:text-base text-gray-600 [text-wrap:balance]">大学・自治体でも、テステモのリアルな声が活躍しています</p>
+          </div>
+        </FadeIn>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <FadeIn key="/university" delay={0.0}>
+              <Link
+                href="/university"
+                className="group h-full bg-white rounded-2xl p-7 lg:p-8 flex flex-col gap-4 shadow-sm border border-accent/20 hover:border-accent hover:shadow-md transition-all"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="w-11 h-11 rounded-full bg-accent/10 flex items-center justify-center">
+                    <GraduationCap className="w-5 h-5 text-accent" />
+                  </span>
+                  <span className="text-sm font-bold text-accent">大学の広報に</span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 leading-snug [text-wrap:balance]">在学生のリアルな声で、受験生に届く広報を</h3>
+                <p className="text-sm text-gray-600 leading-relaxed">オープンキャンパス・説明会・SNS用の在学生インタビュー動画</p>
+                <span className="mt-auto pt-2 inline-flex items-center gap-1.5 text-sm font-bold text-primary">
+                  詳しく見る
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
+            </FadeIn>
+            <FadeIn key="/municipality" delay={0.08}>
+              <Link
+                href="/municipality"
+                className="group h-full bg-white rounded-2xl p-7 lg:p-8 flex flex-col gap-4 shadow-sm border border-accent/20 hover:border-accent hover:shadow-md transition-all"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="w-11 h-11 rounded-full bg-accent/10 flex items-center justify-center">
+                    <MapPin className="w-5 h-5 text-accent" />
+                  </span>
+                  <span className="text-sm font-bold text-accent">自治体の移住促進に</span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 leading-snug [text-wrap:balance]">移住者の本音が、次の移住者を呼ぶ</h3>
+                <p className="text-sm text-gray-600 leading-relaxed">移住相談会・SNS・Webサイト用の移住者インタビュー動画</p>
+                <span className="mt-auto pt-2 inline-flex items-center gap-1.5 text-sm font-bold text-primary">
+                  詳しく見る
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </Link>
+            </FadeIn>
         </div>
       </div>
     </section>
@@ -478,6 +522,7 @@ export default function Home() {
         <ProcessSection />
         <FeaturesSection />
         <CustomersSection />
+        <OtherSectorsSection />
         <RssFeed />
         <ContactForm />
       </main>
