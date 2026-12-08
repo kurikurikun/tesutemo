@@ -393,15 +393,20 @@ function FeaturesSection() {
  * sets the mark in caps, which reads as styling rather than a different name, but
  * worth confirming before print.
  *
- * Names, not logos: public/ holds no logo file for any of the three, and three
- * lonely tiles would read thinner than the work itself. Each entry says what was
- * actually made and links to the page that shows it.
+ * Logos (2026-12, Chris): each card shows the client's logo from public/logos/ when
+ * `logo` is set, and falls back to the name in text when it isn't — so a client can
+ * be listed before its logo file arrives. The logo's alt text is the name. Each entry
+ * still says what was made and links to the page that shows it.
+ *
+ * GAOGAO is written in caps as on its videos; the English legal name is unconfirmed,
+ * so the EN page also says just "GAOGAO".
  */
 function CustomersSection() {
   const clients = [
     { name: 'TECH CREW Inc.', work: '採用インタビュー動画', href: '/recruitment' },
-    { name: 'Comas', work: '顧客インタビュー動画', href: '/case-study' },
-  ];
+    { name: 'Comas', work: '顧客インタビュー動画', href: '/case-study', logo: '/logos/comas.png' },
+    { name: 'GAOGAO', work: '採用インタビュー動画', href: '/recruitment' },
+  ] as { name: string; work: string; href: string; logo?: string }[];
 
   return (
     <section className="py-20 lg:py-28 bg-gray-50 border-t border-b border-gray-100">
@@ -415,14 +420,19 @@ function CustomersSection() {
           </FadeIn>
 
           <div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {clients.map((c, i) => (
                 <FadeIn key={c.name} delay={i * 0.08}>
                   <Link
                     href={c.href}
-                    className="h-full bg-white border border-gray-200 rounded-xl p-6 flex flex-col gap-1.5 hover:border-gray-300 transition-colors"
+                    className="h-full bg-white border border-gray-200 rounded-xl p-6 flex flex-col gap-3 hover:border-gray-300 transition-colors"
                   >
-                    <span className="text-base font-bold text-gray-900">{c.name}</span>
+                    {c.logo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={c.logo} alt={c.name} className="h-7 w-auto max-w-[180px] object-contain object-left" />
+                    ) : (
+                      <span className="h-7 flex items-center text-base font-bold text-gray-900">{c.name}</span>
+                    )}
                     <span className="text-sm text-gray-500">{c.work}</span>
                   </Link>
                 </FadeIn>
