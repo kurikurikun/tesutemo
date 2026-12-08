@@ -8,7 +8,8 @@ import RssFeed from '@/components/RssFeed';
 import FadeIn from '@/components/FadeIn';
 import Link from 'next/link';
 import { Video, Users, Shield, Sparkles, Clock } from 'lucide-react';
-import { portalVideo } from '@/lib/portal-video';
+import { portalVideo, pickVideos } from '@/lib/portal-video';
+import { GAOGAO_VERTICAL } from '@/lib/gaogao-videos';
 
 function HeroSection() {
   return (
@@ -140,7 +141,7 @@ function ContextSection() {
 }
 
 function ValueSection() {
-  // Comas と TECH CREW を交互に。帯は「これだけの人が話している」という量を
+  // Comas・TECH CREW・GAOGAO を混ぜて並べる。帯は「これだけの人が話している」という量を
   // 見せるものなので、1社に偏ると効かない。プロベルは入れないこと（営業代行で
   // あって顧客ではなく、素材によってはロゴが焼き込まれている）。
   // src は動画ポータルの slug（仕組みは src/lib/portal-video.ts）。
@@ -150,10 +151,13 @@ function ValueSection() {
     { name: '清水 — S1', src: portalVideo('bd46583e83') },
     { name: 'Ariel — hook', src: portalVideo('f38a63ef49') },
     { name: '野田 — S1', src: portalVideo('fca530304c') },
+    // GAOGAO の縦型は S2・S4 をここ、S1・S3 を /recruitment のリールに分けている。
+    ...pickVideos(GAOGAO_VERTICAL, ['s2']).map((src) => ({ name: 'GAOGAO — S2', src })),
     { name: '手島 — S2', src: portalVideo('c99fc3120d') },
     { name: '清水 — S2', src: portalVideo('e2ac11930d') },
     { name: 'Ariel — results', src: portalVideo('1d790c7b1d') },
     { name: '野田 — S3', src: portalVideo('6755b14b7a') },
+    ...pickVideos(GAOGAO_VERTICAL, ['s4']).map((src) => ({ name: 'GAOGAO — S4', src })),
   ];
 
   return (

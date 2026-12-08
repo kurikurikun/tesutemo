@@ -75,18 +75,16 @@ export default function RecruitmentPage() {
         portalVideo('3b7887cda3'),
         ...pickVideos(TECHCREW_HORIZONTAL, ['noda-a', 'shimizu-a']),
       ]}
-      // 縦型リール（1本ずつ縦に送るフィード）は10本。GAOGAO 4本・TECH CREW 4本・
-      // プロベル素材2本を、同じ会社が続かないように並べる。
+      // 縦型リール（1本ずつ縦に送るフィード）は8本。GAOGAO 2本・TECH CREW 4本・
+      // プロベル素材2本を、なるべく同じ会社が続かないように並べる。GAOGAO の S2・S4 は
+      // トップページの帯で使っているので、ここには入れない。
       verticalVideos={[
         ...pickVideos(GAOGAO_VERTICAL, ['s1']),
-        ...pickVideos(TECHCREW_VERTICAL, ['noda-s2']),
-        ...pickVideos(GAOGAO_VERTICAL, ['s2']),
-        ...pickVideos(TECHCREW_VERTICAL, ['shimizu-s3']),
+        ...pickVideos(TECHCREW_VERTICAL, ['noda-s2', 'shimizu-s3']),
         portalVideo('5ce49a6307'),
         ...pickVideos(GAOGAO_VERTICAL, ['s3']),
         ...pickVideos(TECHCREW_VERTICAL, ['shimizu-s4']),
         portalVideo('d6770de776'),
-        ...pickVideos(GAOGAO_VERTICAL, ['s4']),
         ...pickVideos(TECHCREW_VERTICAL, ['noda-s4']),
       ]}
     >
