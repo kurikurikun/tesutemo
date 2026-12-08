@@ -3,6 +3,7 @@ import SubpageLayout from '@/components/SubpageLayout';
 import { TECHCREW_HORIZONTAL, TECHCREW_VERTICAL, pickVideos, videoUrl } from '@/lib/techcrew-videos';
 import Image from 'next/image';
 import { portalVideo } from '@/lib/portal-video';
+import { GAOGAO_HORIZONTAL, GAOGAO_VERTICAL } from '@/lib/gaogao-videos';
 
 export const metadata: Metadata = {
   title: '社員インタビュー動画で採用を強化',
@@ -63,24 +64,29 @@ export default function RecruitmentPage() {
         { title: '専用ソフトで高品質に収録', desc: 'ログイン・サインアップ不要の専用ソフトで収録することで、音声・映像の品質を保ちながら、現地に撮影に行く必要がなく、コストを抑えて実施できる' },
         { title: '求職者の情報収集チャネルに最適化', desc: 'ターゲットとなる求職者が日常的に使うSNSに適したコンテンツとして活用できる' },
       ]}
-      // 横型カルーセル: 野田B → プロベル素材 → 野田A。shimizu-b はヒーローが使って
-      // いるので名指ししない（入れると同じ動画が2回出る）。shimizu-a は公開前で、
-      // techcrew-videos.ts で slug のコメントを外せば末尾に並ぶ。
-      // GAOGAO（src/lib/gaogao-videos.ts）はまだ載せていない。載せるときは
-      // pickVideos(GAOGAO_HORIZONTAL, ['a']) のように key で並べる。
+      // 横型カルーセル: GAOGAO A → 野田B → プロベル素材 → GAOGAO B → 野田A。
+      // 2社の動画を交互に並べる。shimizu-b はヒーローが使っているので名指ししない
+      // （入れると同じ動画が2回出る）。shimizu-a は公開前で、techcrew-videos.ts で
+      // slug のコメントを外せば末尾に並ぶ。slug は各社の *-videos.ts が持っている。
       horizontalVideos={[
+        ...pickVideos(GAOGAO_HORIZONTAL, ['a']),
         ...pickVideos(TECHCREW_HORIZONTAL, ['noda-b']),
         portalVideo('3b7887cda3'),
+        ...pickVideos(GAOGAO_HORIZONTAL, ['b']),
         ...pickVideos(TECHCREW_HORIZONTAL, ['noda-a', 'shimizu-a']),
       ]}
-      // 縦型リールは6本。TECH CREW の2名から2本ずつ出し、その間にプロベル素材を
-      // 2本はさむ。slug は techcrew-videos.ts が持っているので、ここでは key で
-      // 並び順だけを決める。
+      // 縦型リール（1本ずつ縦に送るフィード）は10本。GAOGAO 4本・TECH CREW 4本・
+      // プロベル素材2本を、同じ会社が続かないように並べる。
       verticalVideos={[
-        ...pickVideos(TECHCREW_VERTICAL, ['noda-s2', 'shimizu-s3']),
+        ...pickVideos(GAOGAO_VERTICAL, ['s1']),
+        ...pickVideos(TECHCREW_VERTICAL, ['noda-s2']),
+        ...pickVideos(GAOGAO_VERTICAL, ['s2']),
+        ...pickVideos(TECHCREW_VERTICAL, ['shimizu-s3']),
         portalVideo('5ce49a6307'),
+        ...pickVideos(GAOGAO_VERTICAL, ['s3']),
         ...pickVideos(TECHCREW_VERTICAL, ['shimizu-s4']),
         portalVideo('d6770de776'),
+        ...pickVideos(GAOGAO_VERTICAL, ['s4']),
         ...pickVideos(TECHCREW_VERTICAL, ['noda-s4']),
       ]}
     >
