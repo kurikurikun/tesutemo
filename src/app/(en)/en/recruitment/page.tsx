@@ -63,16 +63,16 @@ export default function RecruitmentPage() {
         { title: 'Pro-quality video, no crew required', desc: 'One free app, no login — employees just tap the call link we send. The tech handles audio and video quality automatically.' },
         { title: 'Built for the platforms candidates actually use', desc: 'Every video is cut and formatted for the feeds where your target candidates actually spend their time — ready to post, ready to perform.' },
       ]}
-      // 横型カルーセル: GAOGAO A → 野田B → プロベル素材 → GAOGAO B → 野田A。
+      // 横型カルーセル: 清水A → 野田B → プロベル素材 → GAOGAO B → 野田A。
       // 2社の動画を交互に並べる。shimizu-b はヒーローが使っているので名指ししない
-      // （入れると同じ動画が2回出る）。shimizu-a は公開前で、techcrew-videos.ts で
-      // slug のコメントを外せば末尾に並ぶ。slug は各社の *-videos.ts が持っている。
+      // （入れると同じ動画が2回出る）。GAOGAO A はトップページの「人材を採用する」
+      // カードで使っているので、ここには入れない。slug は各社の *-videos.ts が持っている。
       horizontalVideos={[
-        ...pickVideos(GAOGAO_HORIZONTAL, ['a']),
+        ...pickVideos(TECHCREW_HORIZONTAL, ['shimizu-a']),
         ...pickVideos(TECHCREW_HORIZONTAL, ['noda-b']),
         portalVideo('3b7887cda3'),
         ...pickVideos(GAOGAO_HORIZONTAL, ['b']),
-        ...pickVideos(TECHCREW_HORIZONTAL, ['noda-a', 'shimizu-a']),
+        ...pickVideos(TECHCREW_HORIZONTAL, ['noda-a']),
       ]}
       // 縦型リール（1本ずつ縦に送るフィード）は10本。GAOGAO 4本・TECH CREW 4本・
       // プロベル素材2本を、同じ会社が続かないように並べる。

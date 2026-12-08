@@ -25,20 +25,20 @@
  * - 横型4本はまだ出していない。清水A（1222247699）はトランスコード待ち、
  *   野田A（1222225510）は 2:45 以降に別フック候補が残った確認用の版。
  *   差し替え・確認が済むまで slug はコメントのまま。
- *   2026-12 時点でポータル上の清水A は ready（再生可）。出すかどうかは未判断。
+ *   2026-12-08: 清水A を /recruitment のカルーセル先頭に公開（トップページから移した）。
  */
 
 export type { VideoSlot } from './portal-video';
 export { readyVideos, pickVideos, videoUrl } from './portal-video';
 import type { VideoSlot } from './portal-video';
 
-// 横型はまだ公開待ち（上のコメント参照）。確認が取れたら slug のコメントを外す。
+// 横型4本すべて公開中。清水B はヒーロー、ほか3本は /recruitment のカルーセル。
 export const TECHCREW_HORIZONTAL: VideoSlot[] = [
   // A の Vimeo 説明欄には「末尾（2:45以降）に別のフック候補」と残っているが、尺は
   // 2:38 なので該当部分はすでに切られている。説明文の方が古い。
   { key: 'noda-a',    note: '野田さん — A「作りたいものを作る」 2:38', slug: '72e7c80a57' },
   { key: 'noda-b',    note: '野田さん — B「ぶつかることで」 2:50', slug: '8e83bb8777' },
-  { key: 'shimizu-a', note: '清水さん — A「子育てしていてもレベルアップ」 3:47' },   // slug: '2e25c3cb52'
+  { key: 'shimizu-a', note: '清水さん — A「子育てしていてもレベルアップ」 3:47', slug: '2e25c3cb52' },
   // /recruitment のヒーロー（ページ最上部）で使用中。下のカルーセルには入れないこと。
   { key: 'shimizu-b', note: '清水さん — B「言ってもいい、やってもいい」 4:44', slug: 'd0f1c2a548' },
 ];

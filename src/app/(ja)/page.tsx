@@ -245,7 +245,7 @@ function WhatWeDoSection() {
         <>限られた人員でも、続けて発信できる素材になる</>,
       ],
       href: '/recruitment',
-      video: portalVideo('2e25c3cb52'),
+      video: portalVideo('26-12-6-gaogao-a'), // GAOGAO A「自分から手を挙げる」
     },
     {
       tag: '導入事例',

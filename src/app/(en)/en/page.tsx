@@ -242,7 +242,7 @@ function WhatWeDoSection() {
         <>A small team can keep posting without booking a shoot every time</>,
       ],
       href: '/en/recruitment',
-      video: portalVideo('2e25c3cb52'),
+      video: portalVideo('26-12-6-gaogao-a'), // GAOGAO A「自分から手を挙げる」
     },
     {
       tag: 'Case Studies',
