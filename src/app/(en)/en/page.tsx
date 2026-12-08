@@ -391,6 +391,8 @@ function FeaturesSection() {
  * worth confirming before print.
  *
  * Logos (2026-12, Chris): each card shows the client's logo from public/logos/ when
+ * (sources: Comas from remotion/public; TECH CREW and GAOGAO from the shared Drive's
+ * project folders — GAOGAO in its black version, since the cards are white)
  * `logo` is set, and falls back to the name in text when it isn't — so a client can
  * be listed before its logo file arrives. The logo's alt text is the name. Each entry
  * still says what was made and links to the page that shows it.
@@ -400,9 +402,9 @@ function FeaturesSection() {
  */
 function CustomersSection() {
   const clients = [
-    { name: 'TECH CREW Inc.', work: 'Recruitment interviews', href: '/en/recruitment' },
+    { name: 'TECH CREW Inc.', work: 'Recruitment interviews', href: '/en/recruitment', logo: '/logos/techcrew.png' },
     { name: 'Comas', work: 'Customer interviews', href: '/en/case-study', logo: '/logos/comas.png' },
-    { name: 'GAOGAO', work: 'Recruitment interviews', href: '/en/recruitment' },
+    { name: 'GAOGAO', work: 'Recruitment interviews', href: '/en/recruitment', logo: '/logos/gaogao.png' },
   ] as { name: string; work: string; href: string; logo?: string }[];
 
   return (
