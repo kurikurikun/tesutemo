@@ -8,6 +8,7 @@ import RssFeed from '@/components/RssFeed';
 import FadeIn from '@/components/FadeIn';
 import Link from 'next/link';
 import { Video, Users, Sparkles, Shield, Clock } from 'lucide-react';
+import { portalVideo } from '@/lib/portal-video';
 
 function HeroSection() {
   return (
@@ -141,17 +142,17 @@ function ValueSection() {
   // Comas と TECH CREW を交互に。帯は「これだけの人が話している」という量を
   // 見せるものなので、1社に偏ると効かない。プロベルは入れないこと（営業代行で
   // あって顧客ではなく、素材によってはロゴが焼き込まれている）。
-  // すべて Vimeo 上は unlisted なので、各埋め込みが hash を持つ。
+  // src は動画ポータルの slug（仕組みは src/lib/portal-video.ts）。
   // `name` は key と iframe の title だけに使う値で、画面には出ない。
   const videos = [
-    { name: '手島 — S1', vimeo: 'https://player.vimeo.com/video/1211072475?h=8e9082a9da&title=0&byline=0&portrait=0' },
-    { name: '清水 — S1', vimeo: 'https://player.vimeo.com/video/1222248136?h=094e6a6fd2&title=0&byline=0&portrait=0' },
-    { name: 'Ariel — hook', vimeo: 'https://player.vimeo.com/video/1211072516?h=73c275066b&title=0&byline=0&portrait=0' },
-    { name: '野田 — S1', vimeo: 'https://player.vimeo.com/video/1221072287?h=09e1a18a37&title=0&byline=0&portrait=0' },
-    { name: '手島 — S2', vimeo: 'https://player.vimeo.com/video/1211072453?h=c96d4c9dc8&title=0&byline=0&portrait=0' },
-    { name: '清水 — S2', vimeo: 'https://player.vimeo.com/video/1222248158?h=bd8a70f8de&title=0&byline=0&portrait=0' },
-    { name: 'Ariel — results', vimeo: 'https://player.vimeo.com/video/1211072550?h=5072a1c650&title=0&byline=0&portrait=0' },
-    { name: '野田 — S3', vimeo: 'https://player.vimeo.com/video/1221072528?h=5fc3a51de8&title=0&byline=0&portrait=0' },
+    { name: '手島 — S1', src: portalVideo('2cb7cb8a8d') },
+    { name: '清水 — S1', src: portalVideo('bd46583e83') },
+    { name: 'Ariel — hook', src: portalVideo('f38a63ef49') },
+    { name: '野田 — S1', src: portalVideo('fca530304c') },
+    { name: '手島 — S2', src: portalVideo('c99fc3120d') },
+    { name: '清水 — S2', src: portalVideo('e2ac11930d') },
+    { name: 'Ariel — results', src: portalVideo('1d790c7b1d') },
+    { name: '野田 — S3', src: portalVideo('6755b14b7a') },
   ];
 
   return (
@@ -241,7 +242,7 @@ function WhatWeDoSection() {
         <>A small team can keep posting without booking a shoot every time</>,
       ],
       href: '/en/recruitment',
-      vimeo: 'https://player.vimeo.com/video/1222247699?h=2a1e5a09e6&badge=0&autopause=0&player_id=0&app_id=58479',
+      video: portalVideo('2e25c3cb52'),
     },
     {
       tag: 'Case Studies',
@@ -252,7 +253,7 @@ function WhatWeDoSection() {
         <>Something to hand a buyer mid-conversation, or run on your site</>,
       ],
       href: '/en/case-study',
-      vimeo: 'https://player.vimeo.com/video/1211121590?h=bfb474263b&badge=0&autopause=0&player_id=0&app_id=58479',
+      video: portalVideo('58ba08fcdb'),
     },
   ];
 
@@ -275,7 +276,7 @@ function WhatWeDoSection() {
 
                 <div className="relative aspect-video rounded-xl overflow-hidden bg-gray-100 my-1">
                   <iframe
-                    src={o.vimeo}
+                    src={o.video}
                     className="w-full h-full"
                     allow="autoplay; fullscreen; picture-in-picture"
                     allowFullScreen

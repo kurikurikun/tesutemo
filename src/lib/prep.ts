@@ -180,25 +180,24 @@ export const SHOWCASE_URL: Record<PrepInterviewType, string> = {
 
 /**
  * 1枚目に置く完成例。文章で「こういう動画です」と書くより、30秒見てもらうほうが早い。
- * サイト本体で出している縦型と同じもの（限定公開なので hash は必須）。
+ * サイト本体で出している縦型と同じもの。`id` は動画ポータルの slug（src/lib/portal-video.ts）。
  *
  * インタビューの種類に合わせる。採用の人に導入事例を見せても参考にならない。
  */
-export const PREP_EXAMPLES: Record<PrepInterviewType, { id: string; hash: string }[]> = {
+export const PREP_EXAMPLES: Record<PrepInterviewType, { id: string }[]> = {
   // TECH CREW 採用インタビュー（/recruitment で公開中）
   recruitment: [
-    { id: '1221072399', hash: 'e94079d935' }, // 野田さん S2
-    { id: '1222248180', hash: '709b280571' }, // 清水さん S3
+    { id: 'e080266c0c' }, // 野田さん S2
+    { id: 'e167680a63' }, // 清水さん S3
   ],
   // Comas 導入事例（/case-study で公開中）
   case_study: [
-    { id: '1211072475', hash: '8e9082a9da' }, // 手島さん S1
-    { id: '1211072516', hash: '73c275066b' }, // Ariel さん hook
+    { id: '2cb7cb8a8d' }, // 手島さん S1
+    { id: 'f38a63ef49' }, // Ariel さん hook
   ],
 }
 
-export const exampleEmbedUrl = ({ id, hash }: { id: string; hash: string }) =>
-  `https://player.vimeo.com/video/${id}?h=${hash}&badge=0&autopause=0&player_id=0&app_id=58479`
+export const exampleEmbedUrl = ({ id }: { id: string }) => `/v/${encodeURIComponent(id)}`
 
 export const RIVERSIDE_IOS = 'https://apps.apple.com/us/app/riverside-fm/id1554443872'
 export const RIVERSIDE_ANDROID = 'https://play.google.com/store/apps/details?id=riverside.fm'

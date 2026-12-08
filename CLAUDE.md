@@ -57,10 +57,18 @@ URL), and the **verify-before-upload** audio scan — are in
 Project-specific status: [COMAS_HANDOFF.md](COMAS_HANDOFF.md). Overlay project:
 [remotion/CLAUDE.md](remotion/CLAUDE.md).
 
-**In flight:** TECH CREW Inc. (techcrew.co.jp) 採用インタビュー — 2 people, 2 horizontal +
-4 vertical each. Empty slots are already wired into both /recruitment pages via
-`src/lib/techcrew-videos.ts`; drop the Vimeo IDs into that one file and they appear
-on JA and EN. Unfilled slots render nothing, so partial delivery is safe to ship.
+## Videos on the site come from the video portal (not Vimeo)
+
+Since 2026-12 every embed is a slug on the move-ment video portal (video.move-ment.co,
+repo `kurikurikun/crew-book`, Bunny Stream behind it). Pages use `portalVideo('<slug>')`
+→ `/v/<slug>`, and `src/app/v/[slug]/route.ts` redirects to the slug's current Bunny
+player (5-min cache), so replacing a video in the portal updates the site. Reels and the
+homepage marquee control the player via `src/lib/bunny-player.ts` (player.js). Details:
+`src/lib/portal-video.ts`. Find a slug in the portal URL or Supabase `vid_projects`
+(`vimeo_id` maps old Vimeo IDs). Exception: `/ask/techcrew` (AskDemo) still plays Vimeo.
+
+Per-client lists: `src/lib/techcrew-videos.ts`, `src/lib/gaogao-videos.ts` (both on
+/recruitment JA + EN). A slot without a slug renders nothing, so partial delivery is safe.
 
 ## Deployment
 

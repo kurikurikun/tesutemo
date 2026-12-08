@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import SubpageLayout from '@/components/SubpageLayout';
+import { portalVideo } from '@/lib/portal-video';
 
 export const metadata: Metadata = {
   title: 'Migration Promotion Videos & Resident Interview Videos',
@@ -11,8 +12,6 @@ export const metadata: Metadata = {
   },
 };
 
-const v = (id: string, h?: string) =>
-  `https://player.vimeo.com/video/${id}?${h ? `h=${h}&` : ''}badge=0&autopause=0&player_id=0&app_id=58479`;
 
 export default function MunicipalityPage() {
   return (
@@ -31,7 +30,7 @@ export default function MunicipalityPage() {
           </p>
         </>
       }
-      heroVideoUrl={v('1010426949', '34d0ad59fb')}
+      heroVideoUrl={portalVideo('3bc5099309')}
       problemHeading={<>Your message is out there.<br />But where are the migrants?</>}
       problemSubheading="Do any of these sound familiar?"
       problems={[
@@ -55,13 +54,13 @@ export default function MunicipalityPage() {
         { title: 'Built for the platforms relocators actually use', desc: 'Every video is cut and formatted for the feeds where potential new residents actually spend their time — ready to post, ready to perform.' },
       ]}
       horizontalVideos={[
-        v('1010823028', '680857e13b'),
-        v('1050610140', 'a5b8353977'),
+        portalVideo('bf73e25cf1'),
+        portalVideo('51d1894da8'),
       ]}
       verticalVideos={[
-        v('1015054920', 'aa8a72196a'),
-        v('1013400453', '89cb5fd807'),
-        v('1050617850', '2e4031d8bd'),
+        portalVideo('ce97ed2f6a'),
+        portalVideo('2a3751be3a'),
+        portalVideo('86b747a687'),
       ]}
     >
       {/* How TesuTemo transforms your promotion efforts */}

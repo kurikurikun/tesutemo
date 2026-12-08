@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import SubpageLayout from '@/components/SubpageLayout';
 import { TECHCREW_HORIZONTAL, TECHCREW_VERTICAL, pickVideos, videoUrl } from '@/lib/techcrew-videos';
 import Image from 'next/image';
+import { portalVideo } from '@/lib/portal-video';
+import { GAOGAO_HORIZONTAL, GAOGAO_VERTICAL } from '@/lib/gaogao-videos';
 
 export const metadata: Metadata = {
   title: 'Employee Interview Videos for Recruitment',
@@ -13,12 +15,11 @@ export const metadata: Metadata = {
   },
 };
 
-// The 1177xxxxxx videos below are プロベル footage. プロベル is a sales agency
+// The bare portalVideo('…') slugs below (3b7887cda3, 4b368ab9d0, 5ce49a6307, d6770de776)
+// are プロベル footage. プロベル is a sales agency
 // TesuTemo pays, not a customer, so they are never to be named on the site or listed
 // as 導入実績 — the top page's client roll call deliberately omits them. Whether the
 // footage itself should stay here as sample work is Chris's call, still open.
-const v = (id: string, h?: string) =>
-  `https://player.vimeo.com/video/${id}?${h ? `h=${h}&` : ''}badge=0&autopause=0&player_id=0&app_id=58479`;
 
 export default function RecruitmentPage() {
   return (
@@ -37,9 +38,9 @@ export default function RecruitmentPage() {
           </p>
         </>
       }
-      // ヒーローは TECH CREW 清水さん 横B。ID は techcrew-videos.ts が持っている。
+      // ヒーローは TECH CREW 清水さん 横B。slug は techcrew-videos.ts が持っている。
       // このスロットはヒーロー専用。下のカルーセルに入れると同じ動画が2回出る。
-      heroVideoUrl={videoUrl(TECHCREW_HORIZONTAL, 'shimizu-b') ?? v('1177652915', 'be43651176')}
+      heroVideoUrl={videoUrl(TECHCREW_HORIZONTAL, 'shimizu-b') ?? portalVideo('4b368ab9d0')}
       problemHeading={<>You&rsquo;re hiring.<br />But the right candidates aren&rsquo;t applying.</>}
       problemSubheading="Do any of these sound familiar?"
       problems={[
@@ -62,24 +63,29 @@ export default function RecruitmentPage() {
         { title: 'Pro-quality video, no crew required', desc: 'One free app, no login — employees just tap the call link we send. The tech handles audio and video quality automatically.' },
         { title: 'Built for the platforms candidates actually use', desc: 'Every video is cut and formatted for the feeds where your target candidates actually spend their time — ready to post, ready to perform.' },
       ]}
-      // TECH CREW の横型4本は公開前の確認待ち（理由は techcrew-videos.ts のヘッダ）。
-      // ID のコメントを外せば、この行のまま自動でカルーセルに並ぶ。
-      // カルーセルは 野田B → 既存 → 野田A の順。shimizu-b はヒーローが使っている
-      // ので名指ししない（入れると同じ動画が2回出る）。shimizu-a はまだ公開前で、
-      // techcrew-videos.ts で id を入れれば末尾に並ぶ。
+      // 横型カルーセル: GAOGAO A → 野田B → プロベル素材 → GAOGAO B → 野田A。
+      // 2社の動画を交互に並べる。shimizu-b はヒーローが使っているので名指ししない
+      // （入れると同じ動画が2回出る）。shimizu-a は公開前で、techcrew-videos.ts で
+      // slug のコメントを外せば末尾に並ぶ。slug は各社の *-videos.ts が持っている。
       horizontalVideos={[
+        ...pickVideos(GAOGAO_HORIZONTAL, ['a']),
         ...pickVideos(TECHCREW_HORIZONTAL, ['noda-b']),
-        v('1177653343', 'ddc7b19cbb'),
+        portalVideo('3b7887cda3'),
+        ...pickVideos(GAOGAO_HORIZONTAL, ['b']),
         ...pickVideos(TECHCREW_HORIZONTAL, ['noda-a', 'shimizu-a']),
       ]}
-      // 縦型は6本 = lg の3列でちょうど2行。TECH CREW の2名から2本ずつ出し、
-      // その間にプロベル素材を2本はさむ。TECH CREW の Vimeo ID は
-      // techcrew-videos.ts が持っているので、ここでは key で並び順だけを決める。
+      // 縦型リール（1本ずつ縦に送るフィード）は10本。GAOGAO 4本・TECH CREW 4本・
+      // プロベル素材2本を、同じ会社が続かないように並べる。
       verticalVideos={[
-        ...pickVideos(TECHCREW_VERTICAL, ['noda-s2', 'shimizu-s3']),
-        v('1177647609', 'fb5b66c157'),
+        ...pickVideos(GAOGAO_VERTICAL, ['s1']),
+        ...pickVideos(TECHCREW_VERTICAL, ['noda-s2']),
+        ...pickVideos(GAOGAO_VERTICAL, ['s2']),
+        ...pickVideos(TECHCREW_VERTICAL, ['shimizu-s3']),
+        portalVideo('5ce49a6307'),
+        ...pickVideos(GAOGAO_VERTICAL, ['s3']),
         ...pickVideos(TECHCREW_VERTICAL, ['shimizu-s4']),
-        v('1177647513', 'd517b6f9ed'),
+        portalVideo('d6770de776'),
+        ...pickVideos(GAOGAO_VERTICAL, ['s4']),
         ...pickVideos(TECHCREW_VERTICAL, ['noda-s4']),
       ]}
     >

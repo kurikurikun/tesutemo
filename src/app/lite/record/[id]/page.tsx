@@ -276,7 +276,7 @@ export default function RecordPage() {
               <div className="space-y-3 max-w-[200px] mx-auto">
                 <div className="w-full aspect-[9/16] rounded-2xl overflow-hidden">
                   <iframe
-                    src="https://player.vimeo.com/video/1190752323?h=4920292d40&autoplay=0&loop=1&title=0&byline=0&portrait=0"
+                    src="/v/31fb677311?loop=true"
                     className="w-full h-full"
                     allow="autoplay; fullscreen; picture-in-picture"
                     allowFullScreen
@@ -284,7 +284,7 @@ export default function RecordPage() {
                 </div>
                 <div className="w-full aspect-[9/16] rounded-2xl overflow-hidden">
                   <iframe
-                    src="https://player.vimeo.com/video/1191763890?h=f2744b1093&autoplay=0&loop=1&title=0&byline=0&portrait=0"
+                    src="/v/faeb76b3a1?loop=true"
                     className="w-full h-full"
                     allow="autoplay; fullscreen; picture-in-picture"
                     allowFullScreen

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import SubpageLayout from '@/components/SubpageLayout';
 import ArticleShowcase from '@/components/ArticleShowcase';
+import { portalVideo } from '@/lib/portal-video';
 
 export const metadata: Metadata = {
   title: 'Customer Testimonial Videos & Case Study Videos',
@@ -12,8 +13,6 @@ export const metadata: Metadata = {
   },
 };
 
-const v = (id: string, h?: string) =>
-  `https://player.vimeo.com/video/${id}?${h ? `h=${h}&` : ''}badge=0&autopause=0&player_id=0&app_id=58479`;
 
 export default function CaseStudyPage() {
   return (
@@ -27,7 +26,7 @@ export default function CaseStudyPage() {
         </>
       }
       heroSubtitle="Real customer interviews that deliver the true value of your product or service"
-      heroVideoUrl={v('1211121590', 'bfb474263b')}
+      heroVideoUrl={portalVideo('58ba08fcdb')}
       problemHeading="Promoting your product, but not being chosen"
       problemSubheading={<>Your company is putting information out there,<br />but are you experiencing these challenges?</>}
       problems={[
@@ -53,15 +52,15 @@ export default function CaseStudyPage() {
       horizontalVideos={[
         // Comas (comasjapan.com) — Ariel Thorpe (EN) / Takuya Tejima (JA).
         // Hero is Ariel here / 寺島 on the JA page; the other three run in the carousel.
-        v('1211265629', 'f1a11af050'), // Tejima — A_CEO_story
-        v('1211187525', '489f3465ce'), // Tejima — B_team
-        v('1211121611', '46b646bbae'), // Ariel — B_method
+        portalVideo('fc0bb1598a'), // Tejima — A_CEO_story
+        portalVideo('72f28b7aca'), // Tejima — B_team
+        portalVideo('c8d4d3e6aa'), // Ariel — B_method
       ]}
       verticalVideos={[
         // EN page: 2 Ariel + 1 Tejima (JA page runs the inverse).
-        v('1211072516', '73c275066b'), // Ariel — hook_apps_garbage
-        v('1211072475', '8e9082a9da'), // Tejima — S1_seiyaku
-        v('1211072550', '5072a1c650'), // Ariel — results_recommend
+        portalVideo('f38a63ef49'), // Ariel — hook_apps_garbage
+        portalVideo('2cb7cb8a8d'), // Tejima — S1_seiyaku
+        portalVideo('1d790c7b1d'), // Ariel — results_recommend
       ]}
     >
       <ArticleShowcase locale="en" />

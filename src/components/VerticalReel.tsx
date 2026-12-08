@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronDown, ChevronUp, Volume2, VolumeX } from 'lucide-react';
+import { createPlayer, playWithSound, type ControlledPlayer } from '@/lib/bunny-player';
+import { withPlayerOptions } from '@/lib/portal-video';
 
 /**
  * 縦型ショートを、SNSのように上から下へ1本ずつ見せるフィード。
@@ -26,7 +28,7 @@ import { ChevronDown, ChevronUp, Volume2, VolumeX } from 'lucide-react';
  *
  * ## 読み込みを軽くする仕組み
  *
- * Vimeoの埋め込みは1つがプレイヤーアプリ1個ぶんの重さなので、6本ぶんの iframe を
+ * 動画の埋め込み（Bunny Stream のプレイヤー）は1つがプレイヤーアプリ1個ぶんの重さなので、6本ぶんの iframe を
  * 最初から置くとページが重い。各カードは画面から1.5画面ぶん以内に近づいて初めて
  * iframe を作る（下の PRELOAD_MARGIN）。実際に存在するプレイヤーは常時2〜3個で、
  * 自動再生しているのはそのうち1つだけ。
@@ -51,16 +53,9 @@ type Props = {
 /** これだけ画面に近づいたら iframe を作る。1.5画面ぶん手前。 */
 const PRELOAD_MARGIN = '150% 0px';
 
-/** 自動再生はミュートでしか始められないので muted=1。ループも入れる。 */
-const reelUrl = (url: string) =>
-  `${url}${url.includes('?') ? '&' : '?'}muted=1&loop=1&title=0&byline=0&portrait=0&dnt=1`;
+/** 自動再生はミュートでしか始められないので muted。ループも入れる。再生開始は下の IntersectionObserver が決める。 */
+const reelUrl = (url: string) => withPlayerOptions(url, { muted: true, loop: true });
 
-/** @vimeo/player のうち、ここで使うぶんだけ。SDKは動的 import なので自前で型を持つ。 */
-type VimeoPlayer = {
-  play: () => Promise<void>;
-  pause: () => Promise<void>;
-  setMuted: (muted: boolean) => Promise<boolean>;
-};
 
 function ReelItem({
   url,
@@ -79,11 +74,11 @@ function ReelItem({
   onSoundToggle: () => void;
   onSoundBlocked: () => void;
   setItemRef: (index: number, el: HTMLDivElement | null) => void;
-  setPlayer: (index: number, player: VimeoPlayer | null) => void;
+  setPlayer: (index: number, player: ControlledPlayer | null) => void;
 }) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const playerRef = useRef<VimeoPlayer | null>(null);
+  const playerRef = useRef<ControlledPlayer | null>(null);
   const [mounted, setMounted] = useState(false);
 
   // 画面に近づいてから iframe を作る。一度作ったら外さない（作り直すと再生が飛ぶ）。
@@ -104,16 +99,12 @@ function ReelItem({
   }, []);
 
   useEffect(() => {
-    if (!mounted) return;
-    let cancelled = false;
-    import('@vimeo/player').then(({ default: Player }) => {
-      if (cancelled || !iframeRef.current) return;
-      const player = new Player(iframeRef.current) as unknown as VimeoPlayer;
-      playerRef.current = player;
-      setPlayer(index, player);
-    });
+    if (!mounted || !iframeRef.current) return;
+    const player = createPlayer(iframeRef.current);
+    playerRef.current = player;
+    setPlayer(index, player);
     return () => {
-      cancelled = true;
+      player.destroy();
       setPlayer(index, null);
       playerRef.current = null;
     };
@@ -123,8 +114,17 @@ function ReelItem({
   useEffect(() => {
     const player = playerRef.current;
     if (!player) return;
-    player.setMuted(!hasSound).catch(() => {});
-    if (hasSound) player.play().catch(() => onSoundBlocked());
+    if (!hasSound) {
+      player.setMuted(true).catch(() => {});
+      return;
+    }
+    let cancelled = false;
+    playWithSound(player).then((ok) => {
+      if (!ok && !cancelled) onSoundBlocked();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [hasSound, onSoundBlocked]);
 
   return (
@@ -181,7 +181,7 @@ function ReelItem({
 
 export default function VerticalReel({ videos, isEn = false }: Props) {
   const items = useRef<(HTMLDivElement | null)[]>([]);
-  const players = useRef<(VimeoPlayer | null)[]>([]);
+  const players = useRef<(ControlledPlayer | null)[]>([]);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const [active, setActive] = useState(0);
   // 音を持っているカードの番号。null なら全部ミュート。常に1本だけ。
@@ -192,7 +192,7 @@ export default function VerticalReel({ videos, isEn = false }: Props) {
     items.current[index] = el;
   }, []);
 
-  const setPlayer = useCallback((index: number, player: VimeoPlayer | null) => {
+  const setPlayer = useCallback((index: number, player: ControlledPlayer | null) => {
     players.current[index] = player;
   }, []);
 

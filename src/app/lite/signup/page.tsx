@@ -367,19 +367,19 @@ export default function SignupPage() {
           <div className="flex-1 min-w-0 order-2 lg:order-1">
             <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">TesuTemoライトの仕上がりイメージ</p>
             <div className="flex gap-4">
-              {/* Vimeo sample video */}
+              {/* サンプル動画（動画ポータルの slug。仕組みは src/lib/portal-video.ts） */}
               <div className="flex-1 aspect-[9/16] rounded-2xl overflow-hidden">
                 <iframe
-                  src="https://player.vimeo.com/video/1190752323?h=4920292d40&autoplay=0&loop=1&title=0&byline=0&portrait=0"
+                  src="/v/31fb677311?loop=true"
                   className="w-full h-full"
                   allow="autoplay; fullscreen; picture-in-picture"
                   allowFullScreen
                 />
               </div>
-              {/* Vimeo sample video 2 */}
+              {/* サンプル動画 2 */}
               <div className="flex-1 aspect-[9/16] rounded-2xl overflow-hidden">
                 <iframe
-                  src="https://player.vimeo.com/video/1191763890?h=f2744b1093&autoplay=0&loop=1&title=0&byline=0&portrait=0"
+                  src="/v/faeb76b3a1?loop=true"
                   className="w-full h-full"
                   allow="autoplay; fullscreen; picture-in-picture"
                   allowFullScreen

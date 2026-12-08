@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import SubpageLayout from '@/components/SubpageLayout';
+import { portalVideo } from '@/lib/portal-video';
 
 export const metadata: Metadata = {
   title: '移住促進動画・移住者インタビュー動画の制作',
@@ -11,8 +12,6 @@ export const metadata: Metadata = {
   },
 };
 
-const v = (id: string, h?: string) =>
-  `https://player.vimeo.com/video/${id}?${h ? `h=${h}&` : ''}badge=0&autopause=0&player_id=0&app_id=58479`;
 
 export default function MunicipalityPage() {
   return (
@@ -32,7 +31,7 @@ export default function MunicipalityPage() {
           <span className="text-primary font-semibold">安価</span>で手に入る移住の動画プロモーション
         </>
       }
-      heroVideoUrl={v('1010426949', '34d0ad59fb')}
+      heroVideoUrl={portalVideo('3bc5099309')}
       problemHeading="発信しているのに、選ばれない"
       problemSubheading={<>自治体として情報発信はしているものの、<br />実際にはこんな課題を感じていませんか？</>}
       problems={[
@@ -56,13 +55,13 @@ export default function MunicipalityPage() {
         { title: '移住検討者の情報収集チャネルに最適化', desc: 'ターゲットとなる移住検討者が日常的に使うSNSに適したコンテンツとして活用できる' },
       ]}
       horizontalVideos={[
-        v('1010823028', '680857e13b'),
-        v('1050610140', 'a5b8353977'),
+        portalVideo('bf73e25cf1'),
+        portalVideo('51d1894da8'),
       ]}
       verticalVideos={[
-        v('1015054920', 'aa8a72196a'),
-        v('1013400453', '89cb5fd807'),
-        v('1050617850', '2e4031d8bd'),
+        portalVideo('ce97ed2f6a'),
+        portalVideo('2a3751be3a'),
+        portalVideo('86b747a687'),
       ]}
     >
       {/* TesuTemoの導入により変わるプロモーションの現場 */}

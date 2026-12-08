@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import SubpageLayout from '@/components/SubpageLayout';
 import VideoCarousel from '@/components/VideoCarousel';
 import Image from 'next/image';
+import { portalVideo } from '@/lib/portal-video';
 
 export const metadata: Metadata = {
   title: '大学広報動画・学生インタビュー動画の制作',
@@ -13,8 +14,6 @@ export const metadata: Metadata = {
   },
 };
 
-const v = (id: string, h?: string) =>
-  `https://player.vimeo.com/video/${id}?${h ? `h=${h}&` : ''}badge=0&autopause=0&player_id=0&app_id=58479`;
 
 export default function UniversityPage() {
   return (
@@ -34,7 +33,7 @@ export default function UniversityPage() {
           <span className="text-primary font-semibold">安価</span>で手に入る大学の動画プロモーション
         </>
       }
-      heroVideoUrl={v('1017754838', '2df374323e')}
+      heroVideoUrl={portalVideo('4357ac6d6a')}
       problemHeading="発信しているのに、選ばれない"
       problemSubheading={<>大学として情報発信はしているものの、<br />実際にはこんな課題を感じていませんか？</>}
       problems={[
@@ -58,15 +57,15 @@ export default function UniversityPage() {
         { title: '学生の情報収集チャネルに最適化', desc: 'ターゲットとなる学生が日常的に使うSNSに適したコンテンツとして活用できる' },
       ]}
       horizontalVideos={[
-        v('1019675789', '8ca81d7847'),
-        v('1082523091'),
-        v('1049154514'),
-        v('1019649377'),
+        portalVideo('117a75e8e7'),
+        portalVideo('c028a87ff4'),
+        portalVideo('dc4870b89b'),
+        portalVideo('1728d76167'),
       ]}
       verticalVideos={[
-        v('1020046986', '83e6b0fedd'),
-        v('1049144140'),
-        v('1169470823', 'af1c20547e'),
+        portalVideo('1fab71a74b'),
+        portalVideo('4eebbb9ecc'),
+        portalVideo('2a8de4d287'),
       ]}
     >
       {/* TesuTemoの導入により変わるプロモーションの現場 */}
@@ -116,9 +115,9 @@ export default function UniversityPage() {
           <div className="mb-16">
             <VideoCarousel
               videos={[
-                v('1077851874', '4cc1f2e2a6'),
-                v('1077854511', '4e8398acf7'),
-                v('1077853072', '82e17e407b'),
+                portalVideo('4e59501582'),
+                portalVideo('d9a845bef4'),
+                portalVideo('c875fb643d'),
               ]}
               gradient="from-[#a8d5ba] via-[#b8dfc8] to-[#98c5aa]"
             />

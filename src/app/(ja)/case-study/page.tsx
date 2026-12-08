@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import SubpageLayout from '@/components/SubpageLayout';
 import ArticleShowcase from '@/components/ArticleShowcase';
+import { portalVideo } from '@/lib/portal-video';
 
 export const metadata: Metadata = {
   title: '導入事例動画・顧客インタビュー動画の制作',
@@ -12,8 +13,6 @@ export const metadata: Metadata = {
   },
 };
 
-const v = (id: string, h?: string) =>
-  `https://player.vimeo.com/video/${id}?${h ? `h=${h}&` : ''}badge=0&autopause=0&player_id=0&app_id=58479`;
 
 export default function CaseStudyPage() {
   return (
@@ -26,7 +25,7 @@ export default function CaseStudyPage() {
         </>
       }
       heroSubtitle="リアルな顧客インタビューで、商品・サービスの本当の価値を届ける"
-      heroVideoUrl={v('1211265629', 'f1a11af050')}
+      heroVideoUrl={portalVideo('fc0bb1598a')}
       problemHeading="発信しているのに、選ばれない"
       problemSubheading={<>企業として情報発信はしているものの、<br />実際にはこんな課題を感じていませんか？</>}
       problems={[
@@ -52,15 +51,15 @@ export default function CaseStudyPage() {
       horizontalVideos={[
         // Comas (comasjapan.com) — Ariel Thorpe (EN) / 手島 (JA).
         // Hero is 手島 here / Ariel on the EN page; the other three run in the carousel.
-        v('1211187525', '489f3465ce'), // 手島 — B_team
-        v('1211121590', 'bfb474263b'), // Ariel — A_story
-        v('1211121611', '46b646bbae'), // Ariel — B_method
+        portalVideo('72f28b7aca'), // 手島 — B_team
+        portalVideo('58ba08fcdb'), // Ariel — A_story
+        portalVideo('c8d4d3e6aa'), // Ariel — B_method
       ]}
       verticalVideos={[
         // JA page: 2 手島 + 1 Ariel (EN page runs the inverse).
-        v('1211072475', '8e9082a9da'), // 手島 — S1_seiyaku
-        v('1211072516', '73c275066b'), // Ariel — hook_apps_garbage
-        v('1211072453', 'c96d4c9dc8'), // 手島 — S2_kachi
+        portalVideo('2cb7cb8a8d'), // 手島 — S1_seiyaku
+        portalVideo('f38a63ef49'), // Ariel — hook_apps_garbage
+        portalVideo('c99fc3120d'), // 手島 — S2_kachi
       ]}
     >
       <ArticleShowcase locale="ja" />

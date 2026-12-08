@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
+import { createPlayer, type ControlledPlayer } from '@/lib/bunny-player';
+import { withPlayerOptions } from '@/lib/portal-video';
 
 /**
  * 縦型ショートが自動で流れ続ける帯。トップページの「文字や写真では伝わらない」用。
@@ -35,12 +37,13 @@ import { Volume2, VolumeX } from 'lucide-react';
  *   書くと animation-play-state: running まで一緒に入り、:hover 側の指定が効かない。
  * - iframe には pointer-events: none。カードはほぼ全面が別オリジンの iframe なので、
  *   これがないとポインタが iframe に吸われて親の :hover が立たず、ホバーで止まらない。
- *   自動再生＋自前の音ボタンがあるので、Vimeo 側の操作は元々不要。
+ *   自動再生＋自前の音ボタンがあるので、プレイヤー側の操作は元々不要。
  * - 停止条件に :focus-within ではなく :has(:focus-visible) を使う。focus-within だと
  *   音ボタンをクリックした指がそのままフォーカスを持ち続け、ベルトが止まったままになる。
  */
 
-export type ShowcaseVideo = { name: string; vimeo: string };
+/** `src` は埋め込みURL（portalVideo() の戻り値）。 */
+export type ShowcaseVideo = { name: string; src: string };
 
 type Props = {
   videos: ShowcaseVideo[];
@@ -52,15 +55,7 @@ type Props = {
 /** これだけ画面に近づいたら iframe を作る。1.5画面ぶん手前。 */
 const PRELOAD_MARGIN = '150% 0px';
 
-const cardUrl = (url: string) =>
-  `${url}${url.includes('?') ? '&' : '?'}muted=1&loop=1&title=0&byline=0&portrait=0&dnt=1`;
-
-/** @vimeo/player のうち、ここで使うぶんだけ。SDKは動的 import なので自前で型を持つ。 */
-type VimeoPlayer = {
-  play: () => Promise<void>;
-  pause: () => Promise<void>;
-  setMuted: (muted: boolean) => Promise<boolean>;
-};
+const cardUrl = (url: string) => withPlayerOptions(url, { muted: true, loop: true });
 
 function MarqueeCard({
   video,
@@ -78,7 +73,7 @@ function MarqueeCard({
 }) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const playerRef = useRef<VimeoPlayer | null>(null);
+  const playerRef = useRef<ControlledPlayer | null>(null);
   const [mounted, setMounted] = useState(false);
 
   // 画面に近づいてから iframe を作る。帯は常に十数枚あるので、全部を最初から
@@ -101,17 +96,15 @@ function MarqueeCard({
 
   useEffect(() => {
     if (!mounted) return;
-    let cancelled = false;
     const el = wrapRef.current;
+    if (!iframeRef.current || !el) return;
     let observer: IntersectionObserver | undefined;
 
-    import('@vimeo/player').then(({ default: Player }) => {
-      if (cancelled || !iframeRef.current || !el) return;
-      const player = new Player(iframeRef.current) as unknown as VimeoPlayer;
-      playerRef.current = player;
-      player.setMuted(true).catch(() => {});
+    const player = createPlayer(iframeRef.current);
+    playerRef.current = player;
+    player.setMuted(true).catch(() => {});
 
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       observer = new IntersectionObserver(
         ([entry]) => {
           if (entry.isIntersecting) player.play().catch(() => {});
@@ -120,12 +113,13 @@ function MarqueeCard({
         { threshold: 0.5 }
       );
       observer.observe(el);
-    });
+    }
 
     return () => {
-      cancelled = true;
       observer?.disconnect();
-      playerRef.current?.pause().catch(() => {});
+      player.pause().catch(() => {});
+      player.destroy();
+      playerRef.current = null;
     };
   }, [mounted]);
 
@@ -148,7 +142,7 @@ function MarqueeCard({
       {mounted && (
         <iframe
           ref={iframeRef}
-          src={cardUrl(video.vimeo)}
+          src={cardUrl(video.src)}
           className="pointer-events-none h-full w-full"
           allow="autoplay; fullscreen; picture-in-picture"
           allowFullScreen
