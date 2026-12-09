@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import SubpageLayout from '@/components/SubpageLayout';
 import { TECHCREW_HORIZONTAL, TECHCREW_VERTICAL, pickVideos, videoUrl } from '@/lib/techcrew-videos';
-import Image from 'next/image';
 import { portalVideo } from '@/lib/portal-video';
 import { GAOGAO_HORIZONTAL, GAOGAO_VERTICAL } from '@/lib/gaogao-videos';
 
@@ -154,23 +153,6 @@ export default function RecruitmentPage() {
                 </ul>
               </div>
             ))}
-
-            {/* Mynavi screenshot */}
-            <div className="bg-white rounded-3xl p-8 shadow-lg">
-              <div className="text-center mb-6">
-                <p className="text-lg text-gray-700 font-semibold">Mynavi</p>
-                <p className="text-sm text-gray-500 mt-1">*For illustrative purposes only (not our work)</p>
-              </div>
-              <div className="rounded-2xl overflow-hidden shadow-xl">
-                <Image
-                  src="/mynavi-screenshot.png"
-                  alt="Mynavi Short Movie Gallery"
-                  width={1200}
-                  height={800}
-                  className="w-full h-auto"
-                />
-              </div>
-            </div>
           </div>
         </div>
       </section>

@@ -4,10 +4,9 @@ import Header from '@/components/Header';
 import VerticalMarquee from '@/components/VerticalMarquee';
 import Footer from '@/components/Footer';
 import ContactForm from '@/components/ContactForm';
-import RssFeed from '@/components/RssFeed';
 import FadeIn from '@/components/FadeIn';
 import Link from 'next/link';
-import { Video, Users, Sparkles, Shield, Clock, GraduationCap, MapPin, ArrowRight } from 'lucide-react';
+import { Video, Users, Sparkles, Shield, Clock } from 'lucide-react';
 import { portalVideo, pickVideos } from '@/lib/portal-video';
 import { GAOGAO_VERTICAL } from '@/lib/gaogao-videos';
 
@@ -437,68 +436,15 @@ function CustomersSection() {
                 </FadeIn>
               ))}
             </div>
+            <FadeIn>
+              {/* move-ment's production record backs the small client list (2026-12, Chris named the clients). */}
+              <p className="mt-6 text-sm text-gray-600 leading-relaxed">
+                <span className="font-bold text-gray-900">Produced by move-ment</span>{' '}
+                — the video team behind work for Google, Canon, Microsoft, NHK Group, the United Nations, NEC and HP
+              </p>
+            </FadeIn>
           </div>
 
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/*
- * Universities and municipalities get their own band under 導入実績 (2026-12, Chris):
- * the top page speaks to companies, but these two pages need a visible way in.
- */
-function OtherSectorsSection() {
-  return (
-    <section className="py-20 lg:py-24 bg-[#eef1fa]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <FadeIn>
-          <div className="text-center mb-10">
-            <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-accent mb-3">Beyond Business</p>
-            <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-3">Not just for companies</h2>
-            <p className="text-sm lg:text-base text-gray-600 [text-wrap:balance]">Universities and municipalities use real TesuTemo voices too</p>
-          </div>
-        </FadeIn>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <FadeIn key="/en/university" delay={0.0}>
-              <Link
-                href="/en/university"
-                className="group h-full bg-white rounded-2xl p-7 lg:p-8 flex flex-col gap-4 shadow-sm border border-accent/20 hover:border-accent hover:shadow-md transition-all"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="w-11 h-11 rounded-full bg-accent/10 flex items-center justify-center">
-                    <GraduationCap className="w-5 h-5 text-accent" />
-                  </span>
-                  <span className="text-sm font-bold text-accent">For universities</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 leading-snug [text-wrap:balance]">Reach future students through real student voices</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">Student interview videos for open campus days, info sessions and social media</p>
-                <span className="mt-auto pt-2 inline-flex items-center gap-1.5 text-sm font-bold text-primary">
-                  Learn more
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Link>
-            </FadeIn>
-            <FadeIn key="/en/municipality" delay={0.08}>
-              <Link
-                href="/en/municipality"
-                className="group h-full bg-white rounded-2xl p-7 lg:p-8 flex flex-col gap-4 shadow-sm border border-accent/20 hover:border-accent hover:shadow-md transition-all"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="w-11 h-11 rounded-full bg-accent/10 flex items-center justify-center">
-                    <MapPin className="w-5 h-5 text-accent" />
-                  </span>
-                  <span className="text-sm font-bold text-accent">For municipalities</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 leading-snug [text-wrap:balance]">Let real residents bring in the next ones</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">Resident interview videos for relocation fairs, social media and your website</p>
-                <span className="mt-auto pt-2 inline-flex items-center gap-1.5 text-sm font-bold text-primary">
-                  Learn more
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Link>
-            </FadeIn>
         </div>
       </div>
     </section>
@@ -519,8 +465,6 @@ export default function Home() {
         <ProcessSection />
         <FeaturesSection />
         <CustomersSection />
-        <OtherSectorsSection />
-        <RssFeed />
         <ContactForm locale="en" />
       </main>
       <Footer locale="en" />

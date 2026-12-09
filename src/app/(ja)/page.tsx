@@ -4,10 +4,9 @@ import Header from '@/components/Header';
 import VerticalMarquee from '@/components/VerticalMarquee';
 import Footer from '@/components/Footer';
 import ContactForm from '@/components/ContactForm';
-import RssFeed from '@/components/RssFeed';
 import FadeIn from '@/components/FadeIn';
 import Link from 'next/link';
-import { Video, Users, Shield, Sparkles, Clock, GraduationCap, MapPin, ArrowRight } from 'lucide-react';
+import { Video, Users, Shield, Sparkles, Clock } from 'lucide-react';
 import { portalVideo, pickVideos } from '@/lib/portal-video';
 import { GAOGAO_VERTICAL } from '@/lib/gaogao-videos';
 
@@ -184,7 +183,7 @@ function ValueSection() {
 function ProcessSection() {
   const steps = [
     { num: '01', title: '打ち合わせ', desc: '課題をヒアリングし、最適な活用プランをご提案します' },
-    { num: '02', title: '候補者選び', desc: '最適な人物像のイメージまでをお伝えし、それに合わせて、候補者を選んで頂きます' },
+    { num: '02', title: '出演者選び', desc: '最適な人物像のイメージまでをお伝えし、それに合わせて、出演する社員やお客様を選んで頂きます' },
     { num: '03', title: 'できあがり', desc: 'あとはTesuTemoにお任せください。動画が完成すれば、発信するだけです' },
   ];
 
@@ -440,68 +439,15 @@ function CustomersSection() {
                 </FadeIn>
               ))}
             </div>
+            <FadeIn>
+              {/* move-ment's production record backs the small client list (2026-12, Chris named the clients). */}
+              <p className="mt-6 text-sm text-gray-600 leading-relaxed">
+                <span className="font-bold text-gray-900">制作：株式会社move-ment</span>{' '}
+                — Google、Canon、Microsoft、NHKグループ、国連、NEC、HPなどの映像を手がけてきた制作チームが担当します
+              </p>
+            </FadeIn>
           </div>
 
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/*
- * Universities and municipalities get their own band under 導入実績 (2026-12, Chris):
- * the top page speaks to companies, but these two pages need a visible way in.
- */
-function OtherSectorsSection() {
-  return (
-    <section className="py-20 lg:py-24 bg-[#eef1fa]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <FadeIn>
-          <div className="text-center mb-10">
-            <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-accent mb-3">Beyond Business</p>
-            <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-3">企業だけではありません</h2>
-            <p className="text-sm lg:text-base text-gray-600 [text-wrap:balance]">大学・自治体でも、テステモのリアルな声が活躍しています</p>
-          </div>
-        </FadeIn>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <FadeIn key="/university" delay={0.0}>
-              <Link
-                href="/university"
-                className="group h-full bg-white rounded-2xl p-7 lg:p-8 flex flex-col gap-4 shadow-sm border border-accent/20 hover:border-accent hover:shadow-md transition-all"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="w-11 h-11 rounded-full bg-accent/10 flex items-center justify-center">
-                    <GraduationCap className="w-5 h-5 text-accent" />
-                  </span>
-                  <span className="text-sm font-bold text-accent">大学の広報に</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 leading-snug [text-wrap:balance]">在学生のリアルな声で、受験生に届く広報を</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">オープンキャンパス・説明会・SNS用の在学生インタビュー動画</p>
-                <span className="mt-auto pt-2 inline-flex items-center gap-1.5 text-sm font-bold text-primary">
-                  詳しく見る
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Link>
-            </FadeIn>
-            <FadeIn key="/municipality" delay={0.08}>
-              <Link
-                href="/municipality"
-                className="group h-full bg-white rounded-2xl p-7 lg:p-8 flex flex-col gap-4 shadow-sm border border-accent/20 hover:border-accent hover:shadow-md transition-all"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="w-11 h-11 rounded-full bg-accent/10 flex items-center justify-center">
-                    <MapPin className="w-5 h-5 text-accent" />
-                  </span>
-                  <span className="text-sm font-bold text-accent">自治体の移住促進に</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 leading-snug [text-wrap:balance]">移住者の本音が、次の移住者を呼ぶ</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">移住相談会・SNS・Webサイト用の移住者インタビュー動画</p>
-                <span className="mt-auto pt-2 inline-flex items-center gap-1.5 text-sm font-bold text-primary">
-                  詳しく見る
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Link>
-            </FadeIn>
         </div>
       </div>
     </section>
@@ -522,8 +468,6 @@ export default function Home() {
         <ProcessSection />
         <FeaturesSection />
         <CustomersSection />
-        <OtherSectorsSection />
-        <RssFeed />
         <ContactForm />
       </main>
       <Footer />
