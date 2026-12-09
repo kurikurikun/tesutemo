@@ -6,7 +6,8 @@ import Footer from '@/components/Footer';
 import ContactForm from '@/components/ContactForm';
 import FadeIn from '@/components/FadeIn';
 import Link from 'next/link';
-import { Video, Users, Shield, Sparkles, Clock } from 'lucide-react';
+import { BOOKING_URL } from '@/lib/booking';
+import { Video, Users, Shield, Sparkles, Clock, CalendarClock } from 'lucide-react';
 import { portalVideo, pickVideos } from '@/lib/portal-video';
 import { GAOGAO_VERTICAL } from '@/lib/gaogao-videos';
 
@@ -27,6 +28,15 @@ function HeroSection() {
               <p className="text-xl lg:text-[26px] font-medium text-gray-900 leading-[1.6] tracking-[-0.01em] max-w-[520px]">
                 人は、広告よりも「人の声」で意思決定する。テステモは、企業のリアルな声をオンライン完結で収録します。
               </p>
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-primary-light transition-colors"
+              >
+                <CalendarClock className="w-4 h-4" />
+                15分オンライン相談を予約
+              </a>
             </div>
           </FadeIn>
 

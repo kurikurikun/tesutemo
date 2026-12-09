@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, FormEvent } from 'react';
-import { Mail, User, Building, Send, CheckCircle } from 'lucide-react';
+import { Mail, User, Building, Send, CheckCircle, CalendarClock } from 'lucide-react';
+import { BOOKING_URL } from '@/lib/booking';
 import FadeIn from './FadeIn';
 
 interface ContactFormProps {
@@ -65,6 +66,24 @@ export default function ContactForm({ companyLabel, companyPlaceholder, locale =
                   ? "Have questions about TesuTemo? We'd love to hear from you."
                   : 'テステモについてのご質問や、導入に関するご相談など、お気軽にお問い合わせください。'}
               </p>
+
+              <div className="mb-10 rounded-2xl border border-primary/20 bg-primary/5 p-5">
+                <p className="text-sm font-bold text-gray-900 mb-1">
+                  {isEn ? 'Prefer to talk it through?' : 'まずは話を聞いてみたい方へ'}
+                </p>
+                <p className="text-sm text-gray-600 mb-4">
+                  {isEn ? 'Pick a time for a 15-minute online call — no preparation needed.' : '15分のオンライン相談を、ご都合のよい時間で予約できます。準備は不要です。'}
+                </p>
+                <a
+                  href={BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-primary-light transition-colors"
+                >
+                  <CalendarClock className="w-4 h-4" />
+                  {isEn ? 'Book a 15-min online call' : '15分オンライン相談を予約'}
+                </a>
+              </div>
 
               <div className="space-y-6">
                 <div className="flex items-center gap-4">
