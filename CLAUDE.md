@@ -65,7 +65,10 @@ repo `kurikurikun/crew-book`, Bunny Stream behind it). Pages use `portalVideo('<
 player (5-min cache), so replacing a video in the portal updates the site. Reels and the
 homepage marquee control the player via `src/lib/bunny-player.ts` (player.js). Details:
 `src/lib/portal-video.ts`. Find a slug in the portal URL or Supabase `vid_projects`
-(`vimeo_id` maps old Vimeo IDs). Exception: `/ask/techcrew` (AskDemo) still plays Vimeo.
+(`vimeo_id` maps old Vimeo IDs). `/ask/techcrew` (AskDemo) maps the old
+ids in `ae_sources` to slugs in `src/lib/ask-videos.ts`. The unlisted prototype pages in
+`public/` (campus-voices, ijuu-voices, kurisu-town) use `/v/<slug>?autoplay=true`, with
+stills in `public/video_thumbs/`.
 
 Per-client lists: `src/lib/techcrew-videos.ts`, `src/lib/gaogao-videos.ts` (/recruitment
 and the top page, JA + EN; where each video sits is noted in the file). A slot without a slug renders nothing, so partial delivery is safe.
