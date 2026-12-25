@@ -47,10 +47,10 @@ All 3 EN pages (university, recruitment, municipality) use natural English copy 
 ## Video production (client testimonial videos)
 
 This repo also drives the client testimonial video pipeline (Descript Studio
-Sound → DaVinci Resolve → Remotion overlays → Vimeo). Reusable procedure and
+Sound → DaVinci Resolve → Remotion overlays → video portal). Reusable procedure and
 hard-won gotchas — including the **required post-export loudness normalization**
 (the Resolve preset undershoots to ~−18 LUFS; two-pass ffmpeg `loudnorm` to −16),
-the **Vimeo MCP + `~/scripts/vimeo_upload.py`** upload flow (`--replace` keeps the
+the **video portal upload** (crew.move-ment.co → Media → Videos; a new version keeps the
 URL), and the **verify-before-upload** audio scan — are in
 [VIDEO_PRODUCTION_WORKFLOW.md](VIDEO_PRODUCTION_WORKFLOW.md).
 
