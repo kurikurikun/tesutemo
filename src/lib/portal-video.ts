@@ -19,6 +19,10 @@ export type PlayerOptions = {
   autoplay?: boolean;
   muted?: boolean;
   loop?: boolean;
+  /** 開始位置（秒）。Bunny は整数しか受け付けず、小数だと黙って 0 になる。 */
+  t?: number;
+  /** false にすると、再生ボタンが押されるまで動画を読み込まない。 */
+  preload?: boolean;
 };
 
 /** 埋め込みURL。オプションはクエリで渡し、/v ルートが Bunny に引き継ぐ。 */

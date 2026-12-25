@@ -30,8 +30,9 @@ Live demo: `/ask/techcrew` (password `ASK_DEMO_PASSWORD`, noindex).
    node answer_engine/punctuate.mjs answer_engine/corpus/<name>.json
    ```
 6. **Render + deliver the video.** Resolve preset `social_mp4_-16LUFS_subs` (burned-in
-   subs), two-pass loudnorm to −16 LUFS, upload to Vimeo (unlisted, embed limited to
-   tesutemo.co). Put the Vimeo id + hash into the corpus `source`.
+   subs), two-pass loudnorm to −16 LUFS, upload to the video portal
+   (video.move-ment.co). Put its slug into the corpus `source.video_id`
+   (`src/lib/ask-videos.ts`).
 7. **Load** into Supabase (embeds everything with Voyage):
    ```bash
    node answer_engine/load.mjs answer_engine/corpus/<name>.json --approve
@@ -57,5 +58,5 @@ Live demo: `/ask/techcrew` (password `ASK_DEMO_PASSWORD`, noindex).
 ## Decisions so far
 
 - Judge model: Sonnet 5 (most accurate of Opus 5 / Sonnet 5 / Haiku 4.5 on the eval, ~¥1 per typed question).
-- Video: Vimeo for the demo; Cloudflare Stream (real per-answer clips) for the product.
+- Video: the video portal (Bunny Stream) for the demo; Cloudflare Stream (real per-answer clips) for the product.
 - Interview transcripts (`corpus/`) stay out of git — the repo is public.

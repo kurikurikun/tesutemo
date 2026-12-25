@@ -752,7 +752,7 @@ function checkPass(){
 <!-- VIDEO GRID -->
 <section class="video-grid" id="videoGrid">
 
-  <!-- Each card has data attributes for filtering + data-video for the YouTube/Vimeo embed -->
+  <!-- Each card has data attributes for filtering + data-video for the YouTube embed -->
   <div class="video-card"
        data-programme="leadership"
        data-country="senegal"
@@ -1223,8 +1223,6 @@ function checkPass(){
 
       if (platform === 'youtube') {
         src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0';
-      } else if (platform === 'vimeo') {
-        src = 'https://player.vimeo.com/video/' + id + '?autoplay=1';
       }
 
       frame.src = src;

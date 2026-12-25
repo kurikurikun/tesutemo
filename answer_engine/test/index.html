@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>先輩社員に聞いてみる — test</title>
-<script src="https://player.vimeo.com/api/player.js"></script>
 <style>
   :root { --orange:#e95228; --ink:#1d1d1f; --mute:#6e6e73; --line:#e5e5ea; }
   * { box-sizing: border-box; }
@@ -82,6 +81,50 @@ fetch('/api/chips').then(r => r.json()).then(units => {
 
 $('#f').onsubmit = (e) => { e.preventDefault(); const q = $('#q').value.trim(); if (q) run(q, 'typed'); };
 
+// Same mapping as src/lib/ask-videos.ts (old ids in ae_sources → video portal slugs).
+const SLUG = { '1222247699': '2e25c3cb52', '1222248018': 'd0f1c2a548', '1226310013': '1fb4ee7b49' };
+
+// Minimal player.js client for the Bunny player (src/lib/bunny-player.ts is the site's version).
+function createPlayer(iframe) {
+  const handlers = {};
+  const post = (method, value) =>
+    iframe.contentWindow?.postMessage(JSON.stringify({ context: 'player.js', version: '0.0.11', method, value }), '*');
+  const p = {
+    playing: false,
+    on: (event, cb) => (handlers[event] ??= []).push(cb),
+    play: () => post('play'),
+    pause: () => post('pause'),
+    // Bunny ignores a seek sent before it knows the video's length, so resend until it lands.
+    setCurrentTime: (t) => new Promise((done) => {
+      const t0 = Date.now();
+      clearInterval(p.retry);
+      post('setCurrentTime', t);
+      p.retry = setInterval(() => {
+        if (Math.abs(p.time - t) <= 2 || Date.now() - t0 > 6000) { clearInterval(p.retry); done(); }
+        else post('setCurrentTime', t);
+      }, 400);
+    }),
+    time: 0,
+  };
+  p.on('play', () => { p.playing = true; });
+  p.on('timeupdate', ({ seconds }) => { p.time = seconds; });
+  p.on('pause', () => { p.playing = false; });
+  let ready = false;
+  addEventListener('message', (e) => {
+    if (e.source !== iframe.contentWindow) return;
+    let m;
+    try { m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
+    if (m?.context !== 'player.js') return;
+    if (m.event === 'ready') {
+      if (ready) return;
+      ready = true;
+      for (const event of Object.keys(handlers)) if (event !== 'ready') post('addEventListener', event);
+    }
+    handlers[m.event]?.forEach((cb) => cb(m.value ?? {}));
+  });
+  return p;
+}
+
 function card(u, autoplay, partial = false) {
   const el = document.createElement('div');
   el.className = 'card';
@@ -95,11 +138,11 @@ function card(u, autoplay, partial = false) {
   el.querySelector('.label').textContent = u.display_label_ja;
   if (u.source.pipeline_meta?.aspect === '9:16') el.querySelector('.player').classList.add('vertical');
   el.querySelector('.transcript p').textContent = u.answer_text;
-  const src = `https://player.vimeo.com/video/${u.source.video_id}?h=${u.source.video_hash}&badge=0&title=0&byline=0&portrait=0#t=${Math.floor(u.play_from ?? u.start_sec)}s`;
   const iframe = document.createElement('iframe');
-  iframe.src = src; iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+  iframe.src = `https://www.tesutemo.co/v/${SLUG[u.source.video_id] ?? u.source.video_id}`;
+  iframe.allow = 'autoplay *; fullscreen *; picture-in-picture *';
   el.querySelector('.player').append(iframe);
-  const p = new Vimeo.Player(iframe);
+  const p = createPlayer(iframe);
   const start = u.play_start ?? u.start_sec, end = u.end_sec; // play_start includes the pre-roll
   const from = u.play_from ?? start; // may be later than start: jump to a passing mention
   if (from - start > 1) {
@@ -111,14 +154,8 @@ function card(u, autoplay, partial = false) {
   }
   p.on('timeupdate', ({ seconds }) => { if (seconds >= end) { p.pause(); p.setCurrentTime(start); } });
   p.on('play', () => { if (player && player !== p) player.pause(); player = p; });
-  // Typed questions reach here ~4s after the click, so browsers no longer treat it
-  // as a user gesture and block sound-on autoplay. A paused Vimeo player shows the
-  // video's thumbnail (often an unrelated frame), so fall back to muted autoplay
-  // plus an unmute button rather than leaving a misleading still.
-  // Vimeo's setCurrentTime() never resolves when the player is already at that time
-  // (no 'seeked' event), so don't let the autoplay step wait on it forever.
-  const seek = (t) => Promise.race([p.setCurrentTime(t), new Promise((r) => setTimeout(r, 1500))]);
-  p.ready().then(() => (from > 0.5 ? seek(from) : null)).then(async () => {
+  p.on('ready', async () => {
+    if (from > 0.5) await p.setCurrentTime(from);
     // Sound-on playback must start inside a tap: chips autoplay (same tap), typed answers
     // arrive seconds later, so they wait behind a ▶ that plays with sound in one tap.
     const showPlay = () => {
@@ -130,9 +167,9 @@ function card(u, autoplay, partial = false) {
       el.querySelector('.player').append(b);
     };
     if (!autoplay) return showPlay();
-    p.play().catch(() => {});
+    p.play();
     await new Promise((r) => setTimeout(r, 800));
-    if (await p.getPaused()) showPlay();
+    if (!p.playing) showPlay();
   });
   return el;
 }

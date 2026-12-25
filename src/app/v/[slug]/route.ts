@@ -9,7 +9,7 @@ const BUNNY_LIBRARY = '797528';
 const CACHE_SECONDS = 300;
 
 /** サイト側から Bunny に引き継いでよいオプション。それ以外のクエリは捨てる。 */
-const PASS_THROUGH = ['autoplay', 'muted', 'loop', 't'] as const;
+const PASS_THROUGH = ['autoplay', 'muted', 'loop', 't', 'preload'] as const;
 
 type VidPublic = { status: string; version?: { bunny_id: string } | null } | null;
 

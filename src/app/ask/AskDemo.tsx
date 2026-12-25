@@ -1,14 +1,16 @@
 'use client'
 
-import Script from 'next/script'
 import { useEffect, useRef, useState } from 'react'
+import { askVideoSlug } from '@/lib/ask-videos'
+import { createPlayer, type ControlledPlayer } from '@/lib/bunny-player'
+import { portalVideo } from '@/lib/portal-video'
 
 // 聞いてみる — private demo UI. Mirrors answer_engine/test/index.html.
 // BRAND RULE (real voices only): the answer is always untouched footage. display_label
 // is a GENERATED caption describing the clip — never presented as a verbatim quote.
 
 type Speaker = { name_ja: string; role_ja: string }
-type Source = { video_id: string; video_hash: string | null; pipeline_meta?: { aspect?: string } }
+type Source = { video_id: string; pipeline_meta?: { aspect?: string } }
 type Clip = {
   id?: string
   seq?: string
@@ -35,24 +37,11 @@ type AskResult = {
   ms: { embed?: number; search?: number; judge?: number; total?: number }
 }
 
-type VimeoPlayer = {
-  on(event: string, cb: (data: { seconds: number }) => void): void
-  ready(): Promise<void>
-  setCurrentTime(t: number): Promise<number>
-  play(): Promise<void>
-  pause(): Promise<void>
-  getPaused(): Promise<boolean>
-}
-declare global {
-  interface Window { Vimeo?: { Player: new (el: HTMLIFrameElement) => VimeoPlayer } }
-}
-
 const ORANGE = '#e95228'
 const MUTE = '#6e6e73'
 const LINE = '#e5e5ea'
 
 export default function AskDemo() {
-  const [vimeoReady, setVimeoReady] = useState(false)
   const [chips, setChips] = useState<Clip[]>([])
   const [q, setQ] = useState('')
   const [loading, setLoading] = useState(false)
@@ -61,7 +50,6 @@ export default function AskDemo() {
   const [showJudge, setShowJudge] = useState(false)
 
   useEffect(() => {
-    if (window.Vimeo) setVimeoReady(true)
     fetch('/api/ask')
       .then((r) => r.json())
       .then((d) => {
@@ -103,8 +91,6 @@ export default function AskDemo() {
 
   return (
     <main style={{ maxWidth: 880, margin: '0 auto', padding: '28px 18px 60px' }}>
-      <Script src="https://player.vimeo.com/api/player.js" strategy="afterInteractive" onLoad={() => setVimeoReady(true)} />
-
       <span style={{ display: 'inline-block', fontSize: 11, letterSpacing: '.08em', color: '#fff', background: '#1d1d1f', padding: '3px 8px', borderRadius: 4 }}>
         TESUTEMO · DEMO
       </span>
@@ -150,7 +136,7 @@ export default function AskDemo() {
             : 'この質問への回答はまだ収録されていません。次のインタビューで聞いてみますね。'}
         </div>
       )}
-      {result?.clip && vimeoReady && <ClipCard key={result.key} clip={result.clip} partial={result.partial} autoplay={!!result.chip && !result.intro} />}
+      {result?.clip && <ClipCard key={result.key} clip={result.clip} partial={result.partial} autoplay={!!result.chip && !result.intro} />}
 
       {result && !result.chip && !!result.judged?.length && (
         <div style={{ marginTop: 20 }}>
@@ -177,7 +163,7 @@ function ClipCard({ clip, partial, autoplay }: { clip: Clip; partial: boolean; a
   const holder = useRef<HTMLDivElement>(null)
   const [jumped, setJumped] = useState(false)
   const [showText, setShowText] = useState(false)
-  const player = useRef<VimeoPlayer | null>(null)
+  const player = useRef<ControlledPlayer | null>(null)
 
   // play_start / play_from already include the pre-roll (answer_engine/ask.mjs PRE_ROLL_SEC).
   const start = clip.play_start ?? clip.start_sec
@@ -185,35 +171,40 @@ function ClipCard({ clip, partial, autoplay }: { clip: Clip; partial: boolean; a
   const vertical = clip.source.pipeline_meta?.aspect === '9:16'
 
   useEffect(() => {
-    if (!holder.current || !window.Vimeo) return
+    if (!holder.current) return
     setJumped(from - start > 1)
     const iframe = document.createElement('iframe')
-    const h = clip.source.video_hash ? `h=${clip.source.video_hash}&` : ''
-    iframe.src = `https://player.vimeo.com/video/${clip.source.video_id}?${h}badge=0&title=0&byline=0&portrait=0&playsinline=1&color=e95228#t=${Math.floor(from)}s`
-    iframe.allow = 'autoplay; fullscreen; picture-in-picture'
+    // On iPhone Bunny plays HLS natively, and if the video loads before Bunny's script is
+    // set up, its player.js side never starts: no seeking and no stop at the end. Loading
+    // only on the tap avoids that, and `t` makes it start at the right place.
+    iframe.src = portalVideo(
+      askVideoSlug(clip.source.video_id),
+      isIOS() ? { preload: false, t: Math.floor(from) } : {},
+    )
+    // '*' is needed: /v/<slug> redirects to Bunny, and a bare `autoplay` only covers our own origin.
+    iframe.allow = 'autoplay *; fullscreen *; picture-in-picture *'
     Object.assign(iframe.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', border: '0' })
     holder.current.appendChild(iframe)
 
-    const p = new window.Vimeo.Player(iframe)
+    const p = createPlayer(iframe)
     player.current = p
-    p.on('timeupdate', ({ seconds }) => {
-      if (seconds >= clip.end_sec) { p.pause(); p.setCurrentTime(start) }
+    p.on('timeupdate', (v) => {
+      const seconds = (v as { seconds?: number } | undefined)?.seconds
+      if (seconds !== undefined && seconds >= clip.end_sec) { p.pause(); p.setCurrentTime(start) }
     })
-    // setCurrentTime() never resolves if the player is already at that time, so cap the wait.
-    const seek = (t: number) => Promise.race([p.setCurrentTime(t), new Promise((r) => setTimeout(r, 1500))])
-    let cancelled = false
-    p.ready()
-      .then(() => (from > 0.5 ? seek(from) : null))
-      .then(() => {
-        // The only play control is Vimeo's own button (orange via color=e95228). A tap
-        // INSIDE the player always counts as a user gesture, so it always plays with sound.
-        // Starting playback from our page (postMessage play()) is not reliable on iOS —
-        // it can start silently or not at all — so we only do that for chips on non-iOS,
-        // where it runs within the chip tap. Otherwise the clip waits, cued, for one tap.
-        if (autoplay && !cancelled && !isIOS()) p.play().catch(() => {})
-      })
+    let gone = false
+    const cued = from > 0.5 ? p.setCurrentTime(from) : Promise.resolve()
+    cued.then(() => {
+      // The only play control is the player's own button. A tap INSIDE the player always
+      // counts as a user gesture, so it always plays with sound. Starting playback from our
+      // page (postMessage play()) is not reliable on iOS — it can start silently or not at
+      // all — so we only do that for chips on non-iOS, where it follows the chip tap.
+      // Otherwise the clip waits, cued, for one tap.
+      if (autoplay && !gone && !isIOS()) p.play()
+    })
     return () => {
-      cancelled = true
+      gone = true
+      p.destroy()
       iframe.remove()
     }
   }, [clip, from, start, autoplay])
