@@ -17,44 +17,69 @@ below cost real time to discover — trust them.
 | Overlays (name strips, cards, end cards) | **Remotion** (`~/Documents/claude/tesutemo/remotion`) | Alpha ProRes MOVs laid over picture in Resolve. |
 | Export | Resolve render preset `social_mp4_-16LUFS_subs Render` | MP4 H.264, burns in subtitles. |
 | Loudness | **ffmpeg two-pass `loudnorm`** (post-export, outside Resolve) | REQUIRED — the preset undershoots. See below. |
-| Delivery | **Vimeo** — MCP for querying, `~/scripts/vimeo_upload.py` for uploads | `--replace` keeps the URL. |
+| Delivery | **Video portal** (crew.move-ment.co → Media → Videos), uploaded in the browser | A new version keeps the URL. |
 
 Node is at `~/.local/node/bin` — `export PATH="$HOME/.local/node/bin:$PATH"`.
 ffmpeg: use the bundled binary via `imageio_ffmpeg.get_ffmpeg_exe()` in Python.
 
 ---
 
-## Delivery: Vimeo
+## Delivery: the video portal
 
-**Two ways to touch Vimeo:**
+Finished videos go to our own video portal (video.move-ment.co; repo
+`kurikurikun/crew-book`, files on Bunny Stream). Vimeo is no longer used.
 
-- **Query / list** — Vimeo MCP tools (`get_my_folders`, `get_my_videos`,
-  `get_video_metadata`, …) OR the REST API directly with a bearer token:
-  ```python
-  H = {'Authorization': f'bearer {TOKEN}',
-       'Accept': 'application/vnd.vimeo.*+json;version=3.4'}
-  requests.get('https://api.vimeo.com/me/projects', headers=H)                 # folders
-  requests.get(f'https://api.vimeo.com/me/projects/{FOLDER_ID}/videos', headers=H)
-  ```
-  Folders are "projects" in the API. Each has a numeric id (e.g. Comas Tejima =
-  `29951402`, Comas Ariel = `29951400`). The `/me/projects` list is flat — match
-  by name.
+Uploading happens **in the browser**, signed in as staff at crew.move-ment.co.
+There is no upload script and no MCP tool for it: prepare and verify the file, then
+ask Chris to upload it (or do it in his browser if he asks).
 
-- **Upload** — `python3 ~/scripts/vimeo_upload.py`:
-  ```bash
-  # New video into a folder:
-  python3 ~/scripts/vimeo_upload.py FILE.mp4 --folder-id 29951402
-  # Replace an existing video IN PLACE (URL + embeds preserved):
-  python3 ~/scripts/vimeo_upload.py --replace /videos/1211187525 FILE.mp4
-  ```
-  Replace uses the versions endpoint — same share URL, same embeds. Prefer it
-  when re-delivering a fixed cut. New uploads mint a new URL.
+**New video**
 
-After upload the video shows `status: transcode_starting` / `transcoding` for a
-few minutes before `available` — tell the user to wait before playing.
+1. crew.move-ment.co → **Media → Videos** → **New video**.
+2. Fill in the title and folder (e.g. `People / Comas Tejima`). Leave "Who can watch" on
+   **Anyone with the link**: website embeds do not play password or private videos. **Save**.
+3. Drop the MP4 on **Upload a new version** and keep the tab open until it finishes.
 
-Uploading is an **outward-facing, hard-to-reverse** action. Verify the file
-(below) before every upload; confirm with the user before a *new* public upload.
+**Replace an existing video (link and embeds stay the same)**
+
+1. Open the video in **Videos** and drop the new file on **Upload a new version**. Do
+   *not* create a new video: that makes a new link.
+2. With "Make it the client version as soon as it's ready" ticked, the new cut goes live by
+   itself when processing ends. Untick it to check the cut first, then press
+   **Make client version**.
+3. The old version stays in the list, so a bad upload is undone with **Make client
+   version** on the previous one. Each version has its own thumbnail; set it again if needed.
+
+An outside editor can upload through **Create upload link** on the video. Their cuts
+arrive as drafts and change nothing until **Make client version** is pressed.
+
+After upload the video shows **Processing** for a while before **Ready**. The site picks up a
+replaced video within about 5 minutes (cache in `src/app/v/[slug]/route.ts`).
+
+**Links**
+
+| Use | Address |
+|---|---|
+| Send to a client | `https://video.move-ment.co/v/<slug>` |
+| Embed on this site | `portalVideo('<slug>')` (see `src/lib/portal-video.ts`) |
+| Embed on another site | `https://video.move-ment.co/embed/<slug>` (`?autoplay=1` to autoplay) |
+
+**Look up a video** (Supabase MCP, project `zmbvcsowniyrtaleluoc`, read only):
+
+```sql
+select p.slug, p.title, p.folder, v.n as version, v.status, v.duration
+from vid_projects p left join vid_versions v on v.id = p.current_version_id
+where p.folder ilike '%comas%' order by p.title;
+```
+
+`vid_projects.vimeo_id` holds the old Vimeo ID of videos that were moved over.
+
+The portal does not hand back the original upload (downloads are a re-encoded MP4), so
+keep the master on our own drives.
+
+Uploading a new client version is **outward-facing**: it changes what clients and the
+website show. Verify the file (below) before every upload, and confirm with the user before
+a video goes live for the first time.
 
 ---
 
@@ -234,5 +259,5 @@ Don't trust "looks fine" — check the enable flags and scan the output audio.
 6. Verify each export: frame count, streams, **silent-stretch scan**.
 7. **Two-pass `loudnorm` to −16 LUFS / −1 dBTP** (video copied).
 8. Re-verify the normalized file lands at −16.
-9. Upload to Vimeo — `--replace /videos/ID` to keep the URL, or `--folder-id` for
-   a new one. Confirm it landed in the right folder.
+9. Upload to the video portal: a new version on the existing video to keep the URL, or
+   **New video** for a new one. Confirm it is Ready, in the right folder, and plays.

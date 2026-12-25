@@ -4,6 +4,28 @@ Client **Comas** (comasjapan.com — corporate language training). Produced by *
 Two interviewees: **Ariel Thorpe** (chiropractor, English) and **手島拓也 / Takuya Tejima**
 (GAOGAO株式会社 共同創業者兼グループCEO, Japanese).
 
+## Where the videos are now (2026-12)
+
+All 12 moved from Vimeo to the video portal, in folders `People / Comas Ariel` and
+`People / Comas Tejima`. Vimeo is no longer used, so read "Vimeo" below as history. To
+re-deliver a cut, upload it as a new version of the same video
+([VIDEO_PRODUCTION_WORKFLOW.md](VIDEO_PRODUCTION_WORKFLOW.md), "Delivery").
+
+| Video | Portal slug |
+|---|---|
+| `26_7_16_Ariel_A_story` | `58ba08fcdb` |
+| `26_7_16_Ariel_B_method` | `c8d4d3e6aa` |
+| `26_7_17_Ariel_hook_apps_garbage` | `f38a63ef49` |
+| `26_7_17_Ariel_method_lets_struggle` | `52cc07011c` |
+| `26_7_17_Ariel_results_recommend` | `1d790c7b1d` |
+| `26_7_17_Ariel_S4_mtfuji` | `c2f894906f` |
+| `26_7_19_tejima_A_CEO_story` | `fc0bb1598a` |
+| `26_7_19_tejima_B_team` | `72f28b7aca` |
+| `26_7_10_tejima_S1_seiyaku` | `2cb7cb8a8d` |
+| `26_7_10_tejima_S2_kachi` | `c99fc3120d` |
+| `26_7_10_tejima_S3_B2C1` | `82bb5e4b11` |
+| `26_7_10_tejima_S4_tsuzukekata` | `8d915e2073` |
+
 ## 🚨 NAME: correct kanji is 手島拓也 (Tejima). TWO earlier wrong spellings.
 
 The name has been wrong twice. Correct spelling confirmed by Chris 2026-07-21: **手島** (島, not 嶋).
@@ -49,8 +71,8 @@ Where the romaji still exists — do NOT blind-rename, links/media-pool refs wil
 
 | Location | Spelling | Status |
 |---|---|---|
-| Vimeo clip titles | `tejima` | ✅ correct romaji, renamed 2026-07-20 |
-| Vimeo folder | `Comas Tejima` | ✅ correct romaji |
+| Portal video titles | `tejima` | ✅ correct romaji, renamed 2026-07-20 |
+| Portal folder | `People / Comas Tejima` | ✅ correct romaji |
 | DaVinci timelines in `26_6_comas2` | `terajima` | ⚠️ wrong romaji but unchanged (rename breaks refs) |
 | Local WAVs in `~/Downloads/comas_audio_export/` | `terajima` | ⚠️ wrong romaji but unchanged (breaks Resolve media-pool links) |
 | Remotion code identifiers (`TERAJIMA_STRIP_PROPS`, folder refs) | `terajima`/`Terajima` | ⚠️ wrong romaji but unchanged (only the display kanji was fixed) |
