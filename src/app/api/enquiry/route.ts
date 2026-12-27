@@ -1,7 +1,8 @@
 // Sends a contact form enquiry to Lead Hub (repo kurikurikun/lead-hub), which emails it to us and saves it to the
-// one jobs table in Notion. Needs LEAD_HUB_KEY in Vercel.
+// one jobs table in Notion. Then the visitor gets a thank-you email. Needs LEAD_HUB_KEY and RESEND_API_KEY in Vercel.
 
 import { checkMessage } from "@/lib/spam";
+import { sendThankYouEmail } from "@/lib/thank-you-email";
 
 const LEAD_HUB_URL = "https://lead-hub-nine.vercel.app/api/leads";
 const FIELDS = ["name", "email", "company", "website", "subject", "message", "source"] as const;
@@ -40,7 +41,13 @@ export async function POST(request: Request) {
       cache: "no-store",
       signal: AbortSignal.timeout(20000),
     });
-    if (res.ok) return answer(200, true);
+    if (res.ok) {
+      const { duplicate } = await res.json().catch(() => ({}));
+      if (verdict === "ok" && !duplicate) {
+        await sendThankYouEmail(read("email"), read("name"), /^\/en(\/|$)/.test(read("source")) ? "en" : "ja");
+      }
+      return answer(200, true);
+    }
     console.error("Enquiry not sent: Lead Hub answered", res.status);
   } catch {
     console.error("Enquiry not sent: could not reach Lead Hub.");
