@@ -1,28 +1,36 @@
-// Saves a copy of a contact form enquiry to the one jobs table in Notion, through Lead Hub.
-// The email still comes from Web3Forms, so if this fails the enquiry is not lost. Needs LEAD_HUB_KEY in Vercel.
+// Sends a contact form enquiry to Lead Hub (repo kurikurikun/lead-hub), which emails it to us and saves it to the
+// one jobs table in Notion. Needs LEAD_HUB_KEY in Vercel.
+
+import { checkMessage } from "@/lib/spam";
 
 const LEAD_HUB_URL = "https://lead-hub-nine.vercel.app/api/leads";
 const FIELDS = ["name", "email", "company", "website", "subject", "message", "source"] as const;
 
-const answer = (status: number, saved: boolean) => Response.json({ saved }, { status });
+const answer = (status: number, sent: boolean) => Response.json({ sent }, { status });
 
 export async function POST(request: Request) {
   const key = process.env.LEAD_HUB_KEY;
   if (!key) {
-    console.error("Enquiry not saved: LEAD_HUB_KEY is not set.");
+    console.error("Enquiry not sent: LEAD_HUB_KEY is not set.");
     return answer(503, false);
   }
 
   const body: unknown = await request.json().catch(() => null);
   if (!body || typeof body !== "object") return answer(400, false);
+  const read = (field: string) => {
+    const value = (body as Record<string, unknown>)[field];
+    return typeof value === "string" ? value.trim().slice(0, 5000) : "";
+  };
+
+  const verdict = checkMessage({ name: read("name"), message: read("message"), trap: read("ref") });
+  if (verdict === "bot") return answer(200, true);
+  if (verdict === "empty") return answer(400, false);
 
   const lead: Record<string, string> = {};
   for (const field of FIELDS) {
-    const value = (body as Record<string, unknown>)[field];
-    if (typeof value === "string" && value.trim()) lead[field] = value.trim().slice(0, 5000);
+    if (read(field)) lead[field] = read(field);
   }
-  // Lead Hub needs a message, but it is optional on some forms
-  lead.message ??= "(No message)";
+  if (verdict === "sales") lead.source = `${lead.source ?? ""} (possible sales)`.trim();
 
   try {
     const res = await fetch(LEAD_HUB_URL, {
@@ -30,12 +38,12 @@ export async function POST(request: Request) {
       headers: { "x-api-key": key, "Content-Type": "application/json" },
       body: JSON.stringify(lead),
       cache: "no-store",
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(20000),
     });
     if (res.ok) return answer(200, true);
-    console.error("Enquiry not saved: Lead Hub answered", res.status);
+    console.error("Enquiry not sent: Lead Hub answered", res.status);
   } catch {
-    console.error("Enquiry not saved: could not reach Lead Hub.");
+    console.error("Enquiry not sent: could not reach Lead Hub.");
   }
   return answer(502, false);
 }

@@ -5,10 +5,12 @@ export interface Enquiry {
   website?: string;
   subject?: string;
   message: string;
+  /** The hidden spam trap field. People never see it, bots fill it in. */
+  ref: string;
 }
 
-/** Copies an enquiry to the jobs table in Notion. Never throws, so it can't break the form. */
-export async function saveEnquiry(enquiry: Enquiry): Promise<boolean> {
+/** Emails the enquiry to us and saves it to the jobs table in Notion. Returns false if it did not go through. */
+export async function sendEnquiry(enquiry: Enquiry): Promise<boolean> {
   try {
     const res = await fetch("/api/enquiry", {
       method: "POST",

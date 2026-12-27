@@ -23,7 +23,7 @@ npm run build    # Production build
 - `src/components/` — Header, Footer, FadeIn, ContactForm, RssFeed, SubpageLayout, PricingSection, etc.
 - Brand colors: primary orange #e95228, accent blue/purple #7e91cf
 - Clean, modern, professional Japanese business site
-- Contact forms: Web3Forms sends the email, and `src/app/api/enquiry` adds a copy to the one jobs table in Notion through Lead Hub (`LEAD_HUB_KEY` in Vercel)
+- Contact forms: `src/app/api/enquiry` sends each enquiry to Lead Hub (`LEAD_HUB_KEY` in Vercel), which emails it and saves it to the one jobs table in Notion. Spam check: `src/lib/spam.ts`
 - RSS feed from note.com/chris_moore
 
 ## SubpageLayout props (EN/JP subpages)
