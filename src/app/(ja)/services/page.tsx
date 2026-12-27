@@ -22,6 +22,11 @@ export const metadata: Metadata = {
   description: 'テステモのサービス一覧。インタビュー動画の収録方法は、状況に合わせて選べます。',
   alternates: {
     canonical: 'https://www.tesutemo.co/services',
+    languages: {
+      ja: 'https://www.tesutemo.co/services',
+      en: 'https://www.tesutemo.co/en/services',
+      'x-default': 'https://www.tesutemo.co/services',
+    },
   },
   robots: { index: true, follow: true },
 };

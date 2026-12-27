@@ -8,7 +8,11 @@ export const metadata: Metadata = {
     '先輩移住者のインタビュー動画で移住検討者の共感を生み、地域の魅力をリアルに届ける移住促進動画サービス。限られた予算で効果的なプロモーションを実現します。',
   alternates: {
     canonical: 'https://www.tesutemo.co/municipality',
-    languages: { en: 'https://www.tesutemo.co/en/municipality', 'x-default': 'https://www.tesutemo.co/municipality' },
+    languages: {
+      ja: 'https://www.tesutemo.co/municipality',
+      en: 'https://www.tesutemo.co/en/municipality',
+      'x-default': 'https://www.tesutemo.co/municipality',
+    },
   },
 };
 

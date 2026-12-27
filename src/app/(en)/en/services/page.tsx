@@ -22,6 +22,11 @@ export const metadata: Metadata = {
   description: 'Four ways to collect real interview videos — for recruitment, universities, municipalities, and customer stories.',
   alternates: {
     canonical: 'https://www.tesutemo.co/en/services',
+    languages: {
+      ja: 'https://www.tesutemo.co/services',
+      en: 'https://www.tesutemo.co/en/services',
+      'x-default': 'https://www.tesutemo.co/services',
+    },
   },
   robots: { index: true, follow: true },
 };

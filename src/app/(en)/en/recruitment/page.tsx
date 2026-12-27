@@ -10,7 +10,11 @@ export const metadata: Metadata = {
     'Employee interview videos that resonate with job seekers and eliminate hiring mismatches. Real voices convey workplace culture and job satisfaction through affordable recruitment video promotion.',
   alternates: {
     canonical: 'https://www.tesutemo.co/en/recruitment',
-    languages: { ja: 'https://www.tesutemo.co/recruitment', 'x-default': 'https://www.tesutemo.co/recruitment' },
+    languages: {
+      ja: 'https://www.tesutemo.co/recruitment',
+      en: 'https://www.tesutemo.co/en/recruitment',
+      'x-default': 'https://www.tesutemo.co/recruitment',
+    },
   },
 };
 

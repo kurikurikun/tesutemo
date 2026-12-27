@@ -10,7 +10,11 @@ export const metadata: Metadata = {
     '在学生インタビュー動画で志願者の共感を生み、大学の魅力をリアルに届ける広報動画サービス。キャンパスライフや学びの魅力を等身大の声で伝えます。',
   alternates: {
     canonical: 'https://www.tesutemo.co/university',
-    languages: { en: 'https://www.tesutemo.co/en/university', 'x-default': 'https://www.tesutemo.co/university' },
+    languages: {
+      ja: 'https://www.tesutemo.co/university',
+      en: 'https://www.tesutemo.co/en/university',
+      'x-default': 'https://www.tesutemo.co/university',
+    },
   },
 };
 

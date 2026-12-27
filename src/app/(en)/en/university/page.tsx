@@ -10,7 +10,11 @@ export const metadata: Metadata = {
     'Student interview videos that resonate with prospective students and convey the real appeal of your university. Share campus life and academic experiences through authentic student voices.',
   alternates: {
     canonical: 'https://www.tesutemo.co/en/university',
-    languages: { ja: 'https://www.tesutemo.co/university', 'x-default': 'https://www.tesutemo.co/university' },
+    languages: {
+      ja: 'https://www.tesutemo.co/university',
+      en: 'https://www.tesutemo.co/en/university',
+      'x-default': 'https://www.tesutemo.co/university',
+    },
   },
 };
 
