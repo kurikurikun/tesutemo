@@ -8,7 +8,11 @@ export const metadata: Metadata = {
     'Interview videos of past migrants that resonate with potential relocators, delivering the real appeal of your region. An affordable migration promotion video service for local governments.',
   alternates: {
     canonical: 'https://www.tesutemo.co/en/municipality',
-    languages: { ja: 'https://www.tesutemo.co/municipality', 'x-default': 'https://www.tesutemo.co/municipality' },
+    languages: {
+      ja: 'https://www.tesutemo.co/municipality',
+      en: 'https://www.tesutemo.co/en/municipality',
+      'x-default': 'https://www.tesutemo.co/municipality',
+    },
   },
 };
 
