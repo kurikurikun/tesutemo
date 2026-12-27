@@ -4,6 +4,7 @@ import { useState, FormEvent } from 'react';
 import { Mail, User, Building, Send, CheckCircle, CalendarClock } from 'lucide-react';
 import { BOOKING_URL } from '@/lib/booking';
 import FadeIn from './FadeIn';
+import { saveEnquiry } from '@/lib/save-enquiry';
 
 interface ContactFormProps {
   companyLabel?: string;
@@ -24,22 +25,22 @@ export default function ContactForm({ companyLabel, companyPlaceholder, locale =
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setStatus('sending');
-    try {
-      const res = await fetch('https://api.web3forms.com/submit', {
+    // Web3Forms sends the email, and saveEnquiry adds the enquiry to the jobs table in Notion
+    const [emailed, saved] = await Promise.all([
+      fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           access_key: '56f12d3d-3999-4828-bf4d-8400c34959b6',
           ...formData,
         }),
-      });
-      if (res.ok) {
-        setStatus('sent');
-        setFormData({ name: '', email: '', company: '', message: '' });
-      } else {
-        setStatus('error');
-      }
-    } catch {
+      }).then((res) => res.ok, () => false),
+      saveEnquiry(formData),
+    ]);
+    if (emailed || saved) {
+      setStatus('sent');
+      setFormData({ name: '', email: '', company: '', message: '' });
+    } else {
       setStatus('error');
     }
   };
