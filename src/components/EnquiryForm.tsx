@@ -3,7 +3,7 @@
 import { useState, FormEvent } from 'react';
 import { CheckCircle, Send } from 'lucide-react';
 import FadeIn from './FadeIn';
-import { saveEnquiry } from '@/lib/save-enquiry';
+import { sendEnquiry } from '@/lib/send-enquiry';
 
 interface PlanConfig {
   sns: { ja: string; en: string; price: number; descJa: string; descEn: string };
@@ -82,8 +82,9 @@ export default function EnquiryForm({ locale = 'ja', defaultUseCase = '', planCo
     : 2;
   const total = calcTotal(plan, effectiveCount, [], config);
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const ref = String(new FormData(e.currentTarget).get('ref') ?? '');
     setTouched(true);
     if (!plan || (config.showIntervieweeCount && effectiveCount < (config.minInterviewees || 3)) || !name || !email || !company) return;
 
@@ -91,28 +92,11 @@ export default function EnquiryForm({ locale = 'ja', defaultUseCase = '', planCo
     const planLabel = plan === 'sns' ? (t ? config.sns.en : config.sns.ja) : (t ? config.screening.en : config.screening.ja);
     const subject = `TesuTemo Enquiry: ${planLabel}`;
     const estimate = total ? formatYen(total) : 'N/A';
-    // Web3Forms sends the email, and saveEnquiry adds the enquiry to the jobs table in Notion
-    const [emailed, saved] = await Promise.all([
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          access_key: '56f12d3d-3999-4828-bf4d-8400c34959b6',
-          subject,
-          plan: planLabel,
-          use_case: useCase || 'Not specified',
-          estimated_total: estimate,
-          name, email, company,
-          website: website || 'Not provided',
-          details: details || 'None',
-        }),
-      }).then((res) => res.ok, () => false),
-      saveEnquiry({
-        name, email, company, website, subject,
-        message: [`Plan: ${planLabel}`, `Use case: ${useCase || 'Not specified'}`, `Estimated total: ${estimate}`, details && `\n${details}`].filter(Boolean).join('\n'),
-      }),
-    ]);
-    setStatus(emailed || saved ? 'sent' : 'error');
+    const sent = await sendEnquiry({
+      name, email, company, website, subject, ref,
+      message: [`Plan: ${planLabel}`, `Use case: ${useCase || 'Not specified'}`, `Estimated total: ${estimate}`, details && `\n${details}`].filter(Boolean).join('\n'),
+    });
+    setStatus(sent ? 'sent' : 'error');
   };
 
   const sectionLabel = "text-xs font-medium tracking-[0.12em] uppercase text-accent mb-5 pb-3 border-b border-accent/20";
@@ -251,6 +235,10 @@ export default function EnquiryForm({ locale = 'ja', defaultUseCase = '', planCo
               </div>
             ) : (
               <form onSubmit={handleSubmit}>
+                {/* Spam trap: people never see this field, bots fill it in */}
+                <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
+                  <input type="text" name="ref" tabIndex={-1} autoComplete="off" />
+                </div>
                 {/* Section 1: Package */}
                 <div className="mb-14">
                   <p className={sectionLabel}>01 — {t ? 'Select your package' : 'パッケージを選ぶ'}</p>

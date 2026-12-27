@@ -4,7 +4,7 @@ import { useState, FormEvent } from 'react';
 import { Mail, User, Building, Send, CheckCircle, CalendarClock } from 'lucide-react';
 import { BOOKING_URL } from '@/lib/booking';
 import FadeIn from './FadeIn';
-import { saveEnquiry } from '@/lib/save-enquiry';
+import { sendEnquiry } from '@/lib/send-enquiry';
 
 interface ContactFormProps {
   companyLabel?: string;
@@ -22,22 +22,11 @@ export default function ContactForm({ companyLabel, companyPlaceholder, locale =
   });
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const ref = String(new FormData(e.currentTarget).get('ref') ?? '');
     setStatus('sending');
-    // Web3Forms sends the email, and saveEnquiry adds the enquiry to the jobs table in Notion
-    const [emailed, saved] = await Promise.all([
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          access_key: '56f12d3d-3999-4828-bf4d-8400c34959b6',
-          ...formData,
-        }),
-      }).then((res) => res.ok, () => false),
-      saveEnquiry(formData),
-    ]);
-    if (emailed || saved) {
+    if (await sendEnquiry({ ...formData, ref })) {
       setStatus('sent');
       setFormData({ name: '', email: '', company: '', message: '' });
     } else {
@@ -134,6 +123,10 @@ export default function ContactForm({ companyLabel, companyPlaceholder, locale =
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {/* Spam trap: people never see this field, bots fill it in */}
+                  <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
+                    <input type="text" name="ref" tabIndex={-1} autoComplete="off" />
+                  </div>
                   <div>
                     <label className="block text-sm font-semibold text-gray-900 mb-2">
                       {isEn ? 'Name' : 'お名前'} <span className="text-primary">*</span>
