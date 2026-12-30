@@ -1,3 +1,5 @@
+import { firstVisit } from "./visit";
+
 export interface Enquiry {
   name: string;
   email: string;
@@ -15,7 +17,7 @@ export async function sendEnquiry(enquiry: Enquiry): Promise<boolean> {
     const res = await fetch("/api/enquiry", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...enquiry, source: window.location.pathname }),
+      body: JSON.stringify({ ...enquiry, source: window.location.pathname, ...firstVisit() }),
     });
     return res.ok;
   } catch {

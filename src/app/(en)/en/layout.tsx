@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "../../globals.css";
 import { DM_Serif_Display } from "next/font/google";
+import VisitTracker from "@/components/VisitTracker";
 
 const dmSerifDisplay = DM_Serif_Display({
   subsets: ["latin"],
@@ -109,6 +110,7 @@ export default function EnglishLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <VisitTracker />
         {children}
       </body>
     </html>

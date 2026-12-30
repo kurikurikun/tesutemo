@@ -5,7 +5,7 @@ import { checkMessage } from "@/lib/spam";
 import { sendThankYouEmail } from "@/lib/thank-you-email";
 
 const LEAD_HUB_URL = "https://lead-hub-nine.vercel.app/api/leads";
-const FIELDS = ["name", "email", "company", "website", "subject", "message", "source"] as const;
+const FIELDS = ["name", "email", "company", "website", "subject", "message", "source", "firstPage", "referrer", "campaign"] as const;
 
 const answer = (status: number, sent: boolean) => Response.json({ sent }, { status });
 
