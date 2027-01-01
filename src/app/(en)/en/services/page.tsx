@@ -119,8 +119,8 @@ const services: {
       'We edit and deliver polished, social-ready videos',
     ],
     tags: ['Recruitment', 'Customers', 'University', 'Municipality'],
-    cta: 'Try for free',
-    href: '/lite/signup',
+    cta: 'Get in touch',
+    href: '/en#contact',
     ctaStyle: 'filled',
   },
 ];

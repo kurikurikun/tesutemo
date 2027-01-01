@@ -119,8 +119,8 @@ const services: {
       'プロが編集し、使える動画に仕上げてお渡し',
     ],
     tags: ['採用', '顧客', '大学', '自治体'],
-    cta: '無料で試す',
-    href: '/lite/signup',
+    cta: 'お問い合わせ',
+    href: '/#contact',
     ctaStyle: 'filled',
   },
 ];

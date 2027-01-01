@@ -55,14 +55,6 @@ export default function Header({ locale = 'ja', currentPath = '/' }: HeaderProps
                 {item.label}
               </Link>
             ))}
-            {!isEN && (
-              <Link
-                href="/lite/signup"
-                className="text-sm font-medium text-gray-400 hover:text-gray-600 transition-colors"
-              >
-                無料で試す
-              </Link>
-            )}
             <Link href={toggleHref} className="flex items-center gap-0.5 rounded-full border border-gray-200 bg-gray-100 p-0.5 text-xs font-semibold">
               <span className={`px-2.5 py-1 rounded-full transition-colors ${isEN ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-400 hover:text-gray-600'}`}>EN</span>
               <span className={`px-2.5 py-1 rounded-full transition-colors ${!isEN ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-400 hover:text-gray-600'}`}>JP</span>
